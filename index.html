@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유령의 집 탈출 (중3 1단원)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+And+White+Picture&family=Hahmlet:wght@400;600;700&family=East+Sea+Dokdo&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0809;--blood:#9e1b24;--bone:#efe6d2;--bone2:#d8ccb0;--ash:#7d7468;--moss:#3c5a4a;--ink:#2a1a14;--glow:#ffe9a8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--bone);font-family:Hahmlet,"Noto Serif KR",serif}
+body{min-height:100vh;background:radial-gradient(900px 500px at 50% -20%,#2a1418,transparent 70%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
+#app{max-width:1000px;margin:0 auto;padding:12px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.top h1{font-family:"Black And White Picture",serif;font-weight:400;font-size:40px;line-height:1.1;margin:0;color:var(--bone);text-shadow:0 0 12px rgba(158,27,36,.8),2px 2px 0 #000}
+.where{font-family:"Black And White Picture";font-size:22px;color:#c9b99a;border-bottom:1px solid var(--blood);padding:0 6px}
+.sp{flex:1}
+.tb{font-family:Hahmlet;font-weight:600;font-size:14px;color:var(--bone);background:#1a1214;border:1px solid #5a2a2e;border-radius:3px;padding:7px 12px;cursor:pointer}
+.tb:hover{background:#2a1a1e}
+.tb:focus-visible,.btn:focus-visible,.cb:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.fear{display:flex;align-items:center;gap:6px;font-size:13px;color:#c9b99a}
+.fear b{display:block;width:110px;height:10px;border:1px solid #5a2a2e;background:#140c0e;position:relative;overflow:hidden}
+.fear b i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5a1a1e,#e0303c);transition:width .3s}
+#stage{position:relative;border:2px solid #2a1a1e;box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.7);background:#000;overflow:hidden}
+#cv{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:76%;padding:9px 18px;background:rgba(239,230,210,.95);color:var(--ink);font-size:15px;line-height:1.55;text-align:center;word-break:keep-all;opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.6);clip-path:polygon(0 4%,3% 0,97% 2%,100% 0,99% 96%,100% 100%,2% 98%,0 100%)}
+#toast.show{opacity:1}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}
+.film{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px 8px;margin-top:10px;background:#111;border-top:6px dashed #2a2a2a;border-bottom:6px dashed #2a2a2a}
+.pol{flex:none;width:42px;height:52px;background:#1c1c1c;border:1px solid #333;display:grid;place-items:center;font-family:"Black And White Picture";font-size:20px;color:#444}
+.pol.got{background:var(--bone);color:var(--ink);padding-bottom:10px;border:none;cursor:pointer;box-shadow:0 2px 0 #000;transform:rotate(-2deg)}
+.pol.got:nth-child(2n){transform:rotate(2deg)}
+.pol.sol{background:#cfe3c8}
+.ctrl{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.cb{font-family:Hahmlet;font-weight:600;font-size:15px;min-width:52px;padding:8px 12px;background:#1a1214;color:var(--bone);border:1px solid #5a2a2e;border-radius:3px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.cb:active{background:#3a1a1e}
+.keys{text-align:center;font-size:12.5px;color:#8a7f72;margin-top:6px;word-break:keep-all}
+/* modal: old letter */
+#veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:rgba(0,0,0,.82)}
+#veil[hidden]{display:none}
+#card{position:relative;width:min(760px,100%);max-height:92vh;overflow:auto;color:var(--ink);padding:24px 26px 20px;
+ background:radial-gradient(circle at 0 0,rgba(90,50,20,.45),transparent 22%),radial-gradient(circle at 100% 100%,rgba(90,50,20,.4),transparent 25%),radial-gradient(circle at 100% 0,rgba(90,50,20,.3),transparent 18%),linear-gradient(#efe6d2,#e2d4b4);
+ box-shadow:0 30px 60px rgba(0,0,0,.8);animation:flick .35s ease-out}
+#card.wide{width:min(1120px,100%)}
+@keyframes flick{0%{opacity:0;filter:brightness(3)}60%{opacity:1;filter:brightness(.6)}100%{filter:none}}
+#card.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;border-bottom:1px dashed #8a6a4a;padding-bottom:8px}
+.hd h2{font-family:"Black And White Picture";font-weight:400;font-size:30px;margin:0;flex:1;color:#5a1a1e}
+.x{width:34px;height:34px;border:1px solid #5a1a1e;background:transparent;color:#5a1a1e;font-size:20px;cursor:pointer;border-radius:50%}
+.lead{margin:0 0 10px;font-size:15px;line-height:1.7;color:#4a3626;word-break:keep-all}
+.btn{font-family:Hahmlet;font-weight:600;font-size:15px;padding:9px 18px;border:1px solid #5a1a1e;background:#5a1a1e;color:var(--bone);cursor:pointer;border-radius:3px}
+.btn:hover{background:#7a2228}.btn.ghost{background:transparent;color:#5a1a1e}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.msg{min-height:1.5em;text-align:center;margin:10px 0 6px;font-size:15px;word-break:keep-all}
+.msg.good{color:#2f6b3a;font-weight:700}.msg.bad{color:var(--blood);font-weight:700}
+.photo{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.photo{grid-template-columns:1fr}}
+.polaroid{background:#fbf8f0;padding:10px 10px 34px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-1deg);position:relative}
+.polaroid img{display:block;width:100%;height:auto;filter:sepia(.12) contrast(1.02)}
+.polaroid::after{content:"";position:absolute;top:-10px;left:42%;width:70px;height:22px;background:rgba(200,190,160,.7);transform:rotate(3deg)}
+.back{position:relative;min-height:240px;padding:18px;background:#e9dcbd;box-shadow:inset 0 0 30px rgba(120,80,40,.35);font-family:"East Sea Dokdo",cursive;font-size:29px;line-height:1.35;color:#3a1408;word-break:keep-all}
+.back .sig{display:block;text-align:right;font-size:24px;color:#7a2a1a;margin-top:6px}
+.back.hidden{display:grid;place-items:center;text-align:center;font-family:Hahmlet;font-size:15px;color:#7a6a50}
+.back.reveal{animation:burn 1.2s ease-out}
+@keyframes burn{0%{color:transparent;text-shadow:0 0 18px rgba(255,160,60,.0)}50%{color:rgba(120,50,10,.5);text-shadow:0 0 18px rgba(255,160,60,.9)}100%{color:#3a1408}}
+.wg{background:rgba(255,255,255,.35);border:1px solid #a88a62;padding:12px;margin:6px 0}
+.wg svg{display:block;width:100%;height:auto}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:70px;border:1px solid #5a1a1e;padding:8px 12px;margin:4px;background:#fbf6ea;cursor:pointer;font-size:16px;border-radius:3px;font-family:Hahmlet,"DejaVu Serif",serif}
+.opt.on{background:#e8c9a0;box-shadow:inset 0 0 0 2px #5a1a1e}
+.opt.done{background:#cfe3c8}.opt.off{opacity:.35}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.88em;margin:0 2px}.fr span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:320px;margin:0 auto}
+.cnd{aspect-ratio:1;border-radius:50%;border:2px solid #5a1a1e;background:#2a1a14;cursor:pointer}
+.cnd.on{background:radial-gradient(circle,#fff6c0,#ffb347 50%,#7a3a10);box-shadow:0 0 14px #ffb347}
+.slots{display:flex;gap:6px;justify-content:center;align-items:center;font-size:24px;flex-wrap:wrap}
+.slot{min-width:90px;min-height:54px;border:2px dashed #5a1a1e;display:grid;place-items:center;font-size:18px;cursor:pointer;background:#fbf6ea;padding:4px}
+.keyb{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
+.pk{width:40px;height:120px;background:#fbf8f0;border:1px solid #333;border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-weight:700;cursor:pointer}
+.pk.hit{background:#e8c9a0}
+.nbg{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.nb{aspect-ratio:4/5;display:grid;place-items:center;font-family:"Black And White Picture";font-size:22px;border:1px dashed #8a6a4a;color:#8a6a4a}
+.nb.got{border:1px solid #5a1a1e;background:#fbf8f0;color:var(--ink);cursor:pointer}.nb.sol{background:#cfe3c8}
+.hint{border-left:4px solid #5a1a1e;background:rgba(255,255,255,.45);padding:9px 12px;margin:8px 0;font-size:15px;line-height:1.6;word-break:keep-all}
+.screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(700px 420px at 50% 30%,#2a1418,#050405 70%)}
+.screen[hidden]{display:none}
+.sbox{width:min(760px,100%);text-align:center}
+.sbox h1{font-family:"Black And White Picture";font-weight:400;font-size:min(92px,13vw);line-height:1.15;white-space:nowrap;margin:10px 0 16px;color:var(--bone);text-shadow:0 0 22px rgba(158,27,36,.9),3px 3px 0 #000}
+.story{text-align:left;padding:18px 22px;line-height:1.85;font-size:15.5px;word-break:keep-all;color:var(--ink);background:linear-gradient(#efe6d2,#e2d4b4);box-shadow:0 10px 30px rgba(0,0,0,.7);transform:rotate(-.5deg)}
+.story b{color:var(--blood)}
+.hero{width:min(460px,100%);display:block;margin:0 auto}
+.pq{font-family:Hahmlet,serif;color:#2a1a14;font-size:16.5px;line-height:1.9;padding:8px 8px 0;word-break:keep-all;min-height:150px}
+.pq b{display:block;margin-bottom:8px;line-height:1.7}.pq .fr{font-size:.85em}
+.sub{margin:-6px 0 12px;color:#c9b99a;font-size:15px;word-break:keep-all}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><h1>유령의 집 탈출</h1><span class="where" id="where">1층 · 현관 홀</span><span class="sp"></span>
+  <span class="fear">공포 <b><i id="fearBar" style="width:0%"></i></b></span>
+  <button class="tb" id="hintBtn" type="button">힌트</button><button class="tb" id="nbBtn" type="button">사진첩</button><button class="tb" id="sndBtn" type="button">소리 켬</button></div>
+ <div id="stage"><canvas id="cv" width="960" height="540" tabindex="0" aria-label="어두운 저택. 마우스로 손전등을 비추고, 바닥을 클릭해 걷는다. 물건을 클릭하면 다가가 살핀다."></canvas><div id="toast" role="status"></div><div id="fade"></div></div>
+ <div class="film" id="film"></div>
+ <div class="ctrl"><button class="cb" data-k="left" type="button" aria-label="왼쪽으로 걷기">◀ 걷기</button><button class="cb" data-k="right" type="button" aria-label="오른쪽으로 걷기">걷기 ▶</button><button class="cb" data-k="act" type="button">살피기</button><button class="cb" data-k="flip" type="button">손전등 방향 바꾸기</button></div>
+ <div class="keys">마우스로 손전등을 겨눈다 · 바닥을 클릭하면 그쪽으로 걷고, 물건을 클릭하면 다가가 살핀다 · ←→ / A D 걷기 · E 또는 Space 살피기 · 어떤 것들은 손전등 빛 속에서만 보인다</div>
+</div>
+<div id="veil" hidden><div id="card" role="dialog" aria-modal="true" aria-labelledby="cTitle"></div></div>
+<div class="screen" id="intro"><div class="sbox">
+ <svg class="hero" viewBox="0 0 460 190" aria-hidden="true"><rect width="460" height="190" fill="#0d0a0c"/><circle cx="380" cy="44" r="24" fill="#efe6d2" opacity=".9"/>
+  <path d="M110 190V90l60-50 60 50v100z" fill="#1c1418" stroke="#3a2a2e"/><path d="M230 190V70l40-34 40 34v120z" fill="#22181c" stroke="#3a2a2e"/><path d="M90 92l80-66 80 66" fill="none" stroke="#3a2a2e" stroke-width="6"/>
+  <rect x="150" y="110" width="22" height="30" fill="#ffe9a8" opacity=".75"/><rect x="262" y="96" width="16" height="24" fill="#ffe9a8" opacity=".35"/><rect x="150" y="150" width="40" height="40" fill="#0a0809"/>
+  <path d="M330 120q20-30 40 0v40l-7-6-6 6-7-6-6 6-7-6-7 6z" fill="#efe6d2" opacity=".55"/><circle cx="343" cy="128" r="3" fill="#000"/><circle cx="356" cy="128" r="3" fill="#000"/></svg>
+ <h1>유령의 집 탈출</h1>
+ <p class="sub">중3 수학 · 1단원 제곱근과 실수 대단원 마무리</p>
+ <div class="story">담력 시험으로 들어간 언덕 위의 버려진 저택. 손전등 하나만 들고 현관에 들어서자 등 뒤에서 <b>쾅</b>— 문이 저절로 잠겨 버렸다.<br>
+ 이 저택에는 수(數)에 홀린 <b>밤그림자 가문</b>의 유령들이 산다. 저택 곳곳에 유령들이 숨겨 둔 <b>낡은 사진 열아홉 장</b>이 있다. 사진 앞면에는 문제가, 뒷면에는 촛불에 비춰야만 보이는 유령의 수수께끼가 적혀 있다.<br>
+ 사진은 그냥 놓여 있지 않다. 유령을 <b>손전등으로 비추고</b>, 괘종시계의 추를 <b>멈추고</b>, 삐걱이는 마루를 <b>밟고</b>, 관을 <b>두드려야</b> 나온다. 2층부터는 수수께끼 하나를 풀어야 다음 사진이 나타난다. 틀리면 공포가 차오르니 조심하자. 저택을 빠져나가라!</div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="startBtn" type="button" style="font-size:18px">저택에 들어가기</button><button class="btn ghost" id="newBtn" type="button" hidden style="color:#efe6d2;border-color:#efe6d2">처음부터</button></div>
+</div></div>
+<div class="screen" id="win" hidden><div class="sbox">
+ <svg class="hero" viewBox="0 0 460 190" aria-hidden="true"><rect width="460" height="190" fill="#3a4a6a"/><circle cx="380" cy="50" r="30" fill="#ffd27a"/><rect y="150" width="460" height="40" fill="#2a3a2a"/><path d="M60 190V100l60-50 60 50v90z" fill="#1c1418"/><g transform="translate(260 120)"><circle r="7" fill="#f2c9a0" cy="-20"/><rect x="-7" y="-12" width="14" height="22" rx="3" fill="#2a4a6b"/><path d="M7 -6l40 -14v28z" fill="#ffe9a8" opacity=".5"/></g></svg>
+ <h1>탈출 성공!</h1><div class="story" id="winStory"></div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="againBtn" type="button">처음부터 다시</button></div>
+</div></div>
+
+<script>
+'use strict';
+var PROB={
+1:'<b>1. 다음 중 옳은 것을 모두 고르시오. (정답 2개)</b>① 4의 제곱근은 2뿐이다.<br>② 음수의 제곱근은 생각하지 않는다.<br>③ 0의 제곱근은 0이다.<br>④ √9는 ±3이다.<br>⑤ (−3)²의 제곱근은 3뿐이다.',
+2:'<b>2. 다음 중 그 값이 −5인 것을 모두 고르시오. (정답 2개)</b>① √25 &nbsp; ② −√25 &nbsp; ③ (−√5)² &nbsp; ④ −√((−5)²) &nbsp; ⑤ √(5²)',
+3:'<b>3. 다음 수 중 무리수를 모두 고르시오.</b>√9, √2, 0.5, √('+frc(1,4)+'), −√16, π, √15, √8, √25, √0.09, −1.2, √49',
+4:'<b>4. 3 &lt; √x &lt; 4를 만족시키는 자연수 x의 값을 모두 구하시오.</b>',
+5:'<b>5. √(168x)가 자연수가 되도록 하는 가장 작은 자연수 x의 값을 구하시오.</b>',
+6:'<b>6. 다음 중 계산 결과가 무리수인 것을 모두 고르시오. (정답 3개)</b>① √2×√8 &nbsp; ② √12÷√3 &nbsp; ③ √6×√3 &nbsp; ④ √5×√20<br>⑤ √2×√7 &nbsp; ⑥ √30÷√5 &nbsp; ⑦ √48÷√3',
+7:'<b>7. 다음 수 A~E를 분류하시오.</b>A: −√49 &nbsp; B: √12 &nbsp; C: √0.09 &nbsp; D: π &nbsp; E: √81<br>(1) 자연수 (2) 음의 정수 (3) 무리수 (4) 정수가 아닌 유리수',
+8:'<b>8. 다섯 수 √5, −√3, 1.5, √10, −2를 큰 것부터 차례로 쓰시오.</b>',
+9:'<b>9. 다섯 수 A: √2+1, B: 3, C: √5, D: √2+√3, E: 4−√2를 작은 것부터 차례로 쓰시오.</b>',
+10:'<b>10. 수직선 위의 −3에 대응하는 점 P를 중심으로 하고 반지름이 √2인 원을 그렸을 때, 이 원이 수직선과 P의 오른쪽에서 만나는 점 A에 대응하는 수를 구하고, A보다 작은 정수 중 가장 큰 수를 구하시오.</b>',
+11:'<b>11. 다음을 계산하시오.</b>(1) √3 + 4√3 − 2√3 − 3√3<br>(2) 3√2 − √2 − 4√2 + 2√2',
+12:'<b>12. √180 = a√b일 때, a+b의 값을 구하시오. (단, b는 가장 작은 자연수)</b>',
+13:'<b>13. 다음을 계산하시오.</b>√0.49 − √2.89 − √0.04',
+14:'<b>14. 다음 등식이 성립하도록 □ 안에 알맞은 수를 구하시오.</b>6 ÷ √□ = 2√3',
+15:'<b>15. √10의 소수 부분을 b라 할 때, b − (√10 − 2)의 값을 구하시오.</b>',
+16:'<b>16. 다음을 계산하시오.</b>√2 × √8 × √3',
+17:'<b>17. √(150/x)가 자연수가 되도록 하는 가장 작은 자연수 x의 값을 구하시오.</b>',
+18:'<b>18. 네 수 √2, −√8, √18, −√32 중 서로 다른 세 수를 골라 더한 값 중 가장 큰 값과 가장 작은 값을 각각 구하시오.</b>',
+19:'<b>19. 다음을 계산하시오.</b>8 − [ { (−√3)<sup>2</sup> + √16 } ÷ √49 − 5 ] × (−√('+frc(1,4)+'))'
+};
+var KEY='hauntedHouseSqrt_g3_v1';
+var NOTE={
+1:'옳은 것을 골랐는가?\n현관 한가운데에서 유령 아이 여섯이 수를 하나씩 쥐고 맴돈다. 아이들은 "제곱근 관계"인 짝하고만 춤을 춘다. 한 아이의 수가 다른 아이 수의 제곱근 중 하나여야 한다.\n여섯 아이를 세 쌍으로 짝지어 모두 손을 잡게 하라.',
+2:'값이 −5인 것을 찾았는가?\n현관 열쇠걸이의 열쇠마다 식이 하나씩 새겨져 있다. 값이 −5인 식이 새겨진 열쇠만 모두 챙겨라. 하나라도 틀리면 열쇠들이 비명을 지른다.',
+3:'무리수를 찾았는가?\n벽난로 위 촛대 열두 개에는 수가 하나씩 새겨져 있다. 무리수가 새겨진 촛대에만 불을 붙여라.',
+4:'x의 값을 모두 구했는가?\n유령 피아노 건반에는 1부터 16까지 수가 적혀 있다. 방금 구한 x의 값이 적힌 건반을 작은 수부터 차례로 쳐라. 틀린 음이 나면 처음부터.',
+5:'가장 작은 x를 구했는가?\n현관 우산꽂이의 우산 열두 개에는 수가 하나씩 적혀 있다. 뽑은 우산들의 수를 모두 곱한 값이 5번 문제의 x와 같아지도록 우산을 뽑아라.',
+6:'무리수인 것을 골랐다면 어떤 곱셈·나눗셈이 유리수가 되는지 안다.\n아이 방의 블록 탑 일곱 개에는 식이 새겨져 있다. 계산 결과가 무리수인 탑만 모두 무너뜨려라. 유리수인 탑을 무너뜨리면 탑들이 다시 선다.',
+7:'수를 바르게 분류했는가?\n아이 방의 인형 다섯(A~E)을 흔들의자에 앉혀라. 빨간 의자는 자연수, 파란 의자는 음의 정수, 하얀 의자는 무리수, 검은 의자는 정수가 아닌 유리수의 자리다.',
+8:'큰 수부터 차례로 썼는가?\n2층 복도 어둠 속에 숨은 유령 다섯은 각자 자기 수를 들고 있다. 가장 큰 수를 든 유령부터 가장 작은 수를 든 유령까지 차례로 손전등을 비추고 붙잡아라.',
+9:'작은 수부터 차례로 썼는가?\n서재 벽의 측정관 다섯 개에는 수가 하나씩 적혀 있다. 가장 작은 수가 적힌 측정관부터 가장 큰 수가 적힌 측정관까지 차례로 두드려라.',
+10:'점 A에 대응하는 수를 구했는가?\n유령 엘리베이터는 정수 층에만 멈춘다. 지하 1층은 −1층, 지하 2층은 −2층이다.\nA보다 작은 정수 중 가장 큰 층의 단추를 눌러라.',
+11:'두 식을 모두 계산했는가?\n유령 연회는 양쪽 식탁에 놓인 접시의 수를 모두 더했을 때 두 식탁이 모두 0이 될 때만 시작된다. 접시 여덟 개는 방금 계산한 식에 나온 항들이다. 네 개씩 양쪽 식탁에 나눠 놓아라.',
+12:'a와 b를 구했는가? 먼저 180을 소인수분해하라.\n연회장 구석 벽돌 벽에서 180의 소인수가 새겨진 벽돌을 지수만큼 눌러라. 소인수가 아닌 벽돌을 누르면 처음부터. 다 눌렀으면 맨 아래 큰 벽돌을 밀어라.',
+13:'값을 구했는가?\n와인 저장고의 유령 소믈리에는 저장고 온도가 그 값 °C일 때만 잠이 든다. 온도 조절기를 그 온도에 맞춰라.',
+14:'□에 알맞은 수를 구했는가?\n유령 오르간은 같은 식의 □ 자리에 "누른 건반의 수"를 넣어 소리를 낸다. 식이 성립하는 건반을 쳐라.',
+15:'값을 구했는가?\n그 값의 층으로 가라. 유령 엘리베이터는 정수 층에만 멈춘다.',
+16:'곱을 구했는가?\n납골당의 묘지기는 "먼저 묶은 두 비석의 곱이 유리수가 되도록" 비석을 세워야만 무덤 문을 연다. 비석 셋을 괄호 자리에 세워라.',
+17:'가장 작은 x를 구했는가? 그때 √(150/x)의 값이 어떤 자연수가 된다.\n납골당 바닥 촛불진은 바로 그 자연수의 제곱만큼의 촛불이 "정사각형 모양"으로 켜졌을 때만 열린다.',
+18:'가장 큰 값과 가장 작은 값을 구했는가?\n납골당의 두 등불 중 해의 등불에는 합이 가장 큰 세 혼불을, 달의 등불에는 합이 가장 작은 세 혼불을 담아라.',
+19:'계산을 끝냈는가?\n저택의 마지막 문 앞에서는 계산한 순서 그대로 의식 촛불을 켜야 한다. 가장 먼저 계산하는 것부터 차례로 켜라.\n순서가 맞으면 문에 숫자들이 떠오른다. 네가 구한 답과 같은 숫자에 손을 얹어라.'
+};
+var SOLVED={1:'s1',2:'s2',3:'s3',4:'s4',5:'s5',6:'p6',7:'p7',8:'p8',9:'p9',10:'p10',11:'p11',12:'p12',13:'p13',14:'p14',15:'p15',16:'p16',17:'p17',18:'p18',19:'win'};
+var WHERE=['1층 · 현관 홀','2층 · 아이 방과 서재','지하 2층 · 연회장','지하 1층 · 납골당'];
+var $=function(i){return document.getElementById(i);};
+var cv=$('cv'),ctx=cv.getContext('2d'),VW=960,VH=540,FL=468;
+(function(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=VW*d;cv.height=VH*d;ctx.setTransform(d,0,0,d,0,0);})();
+var S;
+function fresh(){return{r:0,x:120,probs:[],f:{},fear:0,scares:0,hints:0,hn:{},t0:Date.now(),started:false,win:false,
+ stomp:0,flame:0,keys:[],cand:[],pno:[],umb:[],blk:[],dolls:[-1,-1,-1,-1,-1],gh:[],th:[],plate:[0,0,0,0,0,0,0,0],brick:[0,0,0,0,0,0],temp:0,knock:[0,0,0,0],tomb:[-1,-1,-1],grid:[],lan:[[],[]],rit:[],burn:[],candIdx:[],pair:null,wind:0};}
+S=fresh();
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.f){var b=fresh();for(var k in b)if(o[k]!==undefined)b[k]=o[k];S=b;}}}catch(e){}}
+function save(){try{S.x=P.x;localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function found(k){return S.probs.indexOf(k)>=0;}
+function F(k){return !!S.f[k];}
+function setF(k){S.f[k]=1;save();renderUI();}
+/* sound */
+var AC=null,SND=true;
+function tone(f,d,t,v){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.3));o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.3));}catch(e){}}
+function eerie(){tone(220,.6,'sine',.08);setTimeout(function(){tone(233,.7,'sine',.08);},200);}
+function good(){[392,494,587,784].forEach(function(f,i){setTimeout(function(){tone(f,.3,'triangle',.1);},i*110);});}
+function boo(){tone(90,.5,'sawtooth',.1);setTimeout(function(){tone(70,.5,'sawtooth',.08);},150);}
+var flashT=0,shakeT=0;
+function scare(t){S.fear=Math.min(100,S.fear+20);S.scares++;flashT=.25;shakeT=.4;boo();var ex='';if(S.fear>=100){S.fear=0;ex=' …심장이 터질 것 같다. 숨을 고르자 공포가 가라앉았다.';}save();renderUI();if(t!==false)toast((t||'으아악! 차가운 손이 어깨를 스쳤다.')+ex);}
+var toastT;function toast(t){var e=$('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show');},Math.max(2700,t.length*80));}
+/* background music (WebAudio, no files) */
+var BG={on:false,g:null,nodes:[],timer:null,last:3};
+var BGN=[220,246.94,261.63,329.63,349.23,415.3,440,523.25,587.33,659.25,698.46,830.61,880];
+function bgNote(){if(!BG.on||!AC)return;
+ if(Math.random()>.28){BG.last=Math.max(0,Math.min(BGN.length-1,BG.last+[-3,-2,-1,-1,1,1,2,3][Math.floor(Math.random()*8)]));
+  var f=BGN[BG.last],t=AC.currentTime;
+  [[1,.09,'sine'],[2,.03,'triangle'],[3.01,.012,'sine']].forEach(function(h){var o=AC.createOscillator(),g=AC.createGain();o.type=h[2];o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+2.2);o.connect(g);g.connect(BG.g);g.connect(BG.dl);o.start(t);o.stop(t+2.3);});}
+ BG.timer=setTimeout(bgNote,700+Math.random()*1700);}
+function bgStart(){if(!SND||BG.on)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ var g=AC.createGain();g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.7,AC.currentTime+3);g.connect(AC.destination);
+ var dl=AC.createDelay(1.5);dl.delayTime.value=.42;var fb=AC.createGain();fb.gain.value=.42;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+ dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(g);
+ BG.g=g;BG.dl=dl;BG.nodes=[];
+ [[55,'triangle',.05,.07],[82.41,'sine',.04,.1],[110.6,'sine',.022,.13]].forEach(function(d){var o=AC.createOscillator(),og=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type=d[1];o.frequency.value=d[0];og.gain.value=d[2];l.frequency.value=d[3];lg.gain.value=d[2]*.6;l.connect(lg);lg.connect(og.gain);o.connect(og);og.connect(g);o.start();l.start();BG.nodes.push(o,l);});
+ BG.on=true;BG.timer=setTimeout(bgNote,1500);}catch(e){}}
+function bgStop(){if(!BG.on)return;BG.on=false;clearTimeout(BG.timer);try{BG.g.gain.cancelScheduledValues(AC.currentTime);BG.g.gain.setValueAtTime(BG.g.gain.value,AC.currentTime);BG.g.gain.linearRampToValueAtTime(0,AC.currentTime+.4);var ns=BG.nodes;setTimeout(function(){ns.forEach(function(n){try{n.stop();}catch(e){}});},500);}catch(e){}}
+/* helpers */
+function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+function RR(x,y,w,h,r,c,s,lw){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(c){ctx.fillStyle=c;ctx.fill();}if(s){ctx.strokeStyle=s;ctx.lineWidth=lw||1.5;ctx.stroke();}}
+function C(x,y,r,c,s,lw){ctx.beginPath();ctx.arc(x,y,r,0,7);if(c){ctx.fillStyle=c;ctx.fill();}if(s){ctx.strokeStyle=s;ctx.lineWidth=lw||1.5;ctx.stroke();}}
+function EL(x,y,rx,ry,c,s){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);if(c){ctx.fillStyle=c;ctx.fill();}if(s){ctx.strokeStyle=s;ctx.lineWidth=1.5;ctx.stroke();}}
+function LN(a,b,c,d,col,w){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.stroke();}
+function TX(t,x,y,sz,c,f){ctx.font=(sz||14)+'px '+(f||'Hahmlet,serif');ctx.fillStyle=c||'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);}
+function ghost(x,y,s,a,t,label){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y+Math.sin(t*2+x)*4);ctx.scale(s,s);ctx.fillStyle='#eef2f6';ctx.beginPath();ctx.arc(0,-30,22,Math.PI,0);ctx.lineTo(22,10);for(var i=0;i<5;i++){ctx.lineTo(22-(i*2+1)*4.4,4+(i%2?6:0));}ctx.lineTo(-22,10);ctx.closePath();ctx.shadowColor='#bfe3ff';ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;C(-8,-32,4,'#111');C(8,-32,4,'#111');EL(0,-20,4,5,'#111');if(label!=null){RR(-24,-4,48,20,4,'#2a1a14');TX(label,0,6,13,'#ffe9a8','"DejaVu Serif",serif');}ctx.restore();}
+function photo(x,y,t,k){var b=Math.sin(t*2.6+k)*2;ctx.save();ctx.translate(x,y+b);ctx.rotate(-.12);ctx.shadowColor='rgba(255,233,168,.9)';ctx.shadowBlur=12+5*Math.sin(t*4);R(-13,-15,26,30,'#efe6d2');ctx.shadowBlur=0;R(-10,-12,20,17,'#3a3028');ctx.restore();}
+function wallpaper(w,c1,c2){R(0,0,w,FL,c1);ctx.globalAlpha=.25;for(var x=0;x<w;x+=46){for(var y=20;y<FL-100;y+=60){ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(x+23,y);ctx.lineTo(x+33,y+15);ctx.lineTo(x+23,y+30);ctx.lineTo(x+13,y+15);ctx.closePath();ctx.fill();}}ctx.globalAlpha=1;R(0,FL-100,w,100,'#2a1c16');for(var x2=0;x2<w;x2+=90)ctx.strokeRect(x2+8,FL-90,74,80);}
+function floor(w,c){R(0,FL,w,VH-FL,c);for(var x=0;x<w;x+=70)LN(x,FL,x-20,VH,'rgba(0,0,0,.4)',2);LN(0,FL,w,FL,'#000',3);}
+function windowW(x,y,w,h,t){RR(x,y,w,h,4,'#141a2a','#3a2a22',8);C(x+w*.7,y+h*.3,18,'#efe6d2');R(x+w/2-3,y,6,h,'#3a2a22');R(x,y+h/2-3,w,6,'#3a2a22');if((t%11)>10.6){ctx.globalAlpha=.5;R(x,y,w,h,'#dfe9ff');ctx.globalAlpha=1;}}
+function frameP(x,y,w,h,inner){RR(x,y,w,h,3,'#5a3a1e','#2a1608',3);R(x+8,y+8,w-16,h-16,inner||'#2a2420');}
+/* rooms */
+var ROOMS=[];
+function room(){return ROOMS[S.r];}
+function objs(){return room().objs.filter(function(o){return !o.show||o.show();});}
+function card(k,x,y,cond){return{id:'photo'+k,name:'낡은 사진',x:x-16,y:y-18,w:32,h:36,photo:1,show:function(){return cond()&&!found(k);},draw:function(o,t){photo(x,y,t,k);},act:function(){getProb(k);}};}
+/* ===== ROOM 0 : hall ===== */
+var KIDS=[36,7,64,-6,49,8];function sg(n){return n<0?'−'+(-n):''+n;}
+ROOMS[0]={w:2200,start:120,intro:'쾅! 등 뒤에서 현관문이 잠겼다. 손전등으로 어둠을 비춰 보자. 홀 끝의 큰 계단에는 자물쇠가 다섯 개나 걸려 있다.',
+ draw:function(t){var w=2200;wallpaper(w,'#1d2420','#3c5a4a');floor(w,'#3a2418');
+  windowW(380,90,120,170,t);windowW(1220,90,120,170,t);
+  frameP(700,90,90,120,'#3a2e28');ctx.fillStyle='#c9b99a';C(745,140,16,'#9a8a7a');R(731,156,28,40,'#4a3a32');
+  frameP(1760,100,80,110,'#3a2e28');C(1800,145,14,'#9a8a7a');
+  // grand staircase
+  for(var i=0;i<8;i++){R(1960+i*30,FL-20-i*28,240,22,'#4a2e1e');LN(1960+i*30,FL-20-i*28,2200,FL-20-i*28,'#2a160c',2);}
+  R(1950,FL-250,8,250,'#5a3a22');
+  // door at entrance
+  RR(20,FL-220,90,220,4,'#3a2414','#1a0c06',4);C(95,FL-110,5,'#c9a227');
+ },
+ objs:[
+  {id:'umb',name:'우산꽂이',x:150,y:FL-110,w:60,h:110,draw:function(o){RR(160,FL-60,40,60,4,'#3a3030','#111');for(var i=0;i<5;i++){LN(168+i*6,FL-60,164+i*7,FL-108+i*4,['#5a1a1e','#2a3a5a','#3a5a2a','#5a4a1a','#4a2a4a'][i],4);}},act:function(){openUmb();}},
+  {id:'keyrack',name:'열쇠걸이',x:240,y:FL-260,w:90,h:60,draw:function(o){R(240,FL-250,90,10,'#5a3a22');for(var i=0;i<6;i++){LN(250+i*14,FL-240,250+i*14,FL-222,'#9a8a6a',2);C(250+i*14,FL-218,4,null,'#c9a227',2);}},act:function(){openKeys();}},
+  {id:'butler',name:'유령 집사',x:280,y:FL-150,w:70,h:140,ghost:1,show:function(){return !F('butler');},draw:function(o,t){ghost(315,FL-70,1.6,lightA(315,FL-90),t);RR(300,FL-58,30,6,2,'#222');},act:function(){toast('유령 집사가 손에 무언가를 꼭 쥐고 있다. 빛을 싫어하는 것 같은데…');}},
+  card(1,330,FL-20,function(){return F('butler');}),
+  {id:'clock',name:'괘종시계',x:540,y:FL-250,w:70,h:250,draw:function(o,t){RR(545,FL-250,60,250,4,'#4a2a16','#1a0c06',3);C(575,FL-210,22,'#efe6d2','#1a0c06',2);var a=t*.7;LN(575,FL-210,575+Math.sin(a)*16,FL-210-Math.cos(a)*16,'#111',2);R(555,FL-180,40,140,'#1a0c06');if(!found(2)){var p=Math.sin(t*2.2)*.5;LN(575,FL-180,575+Math.sin(p)*50,FL-180+Math.cos(p)*50*1.6,'#c9a227',2);C(575+Math.sin(p)*50,FL-180+Math.cos(p)*80,10,'#c9a227');}},act:function(){if(found(2)){toast('추가 멈춘 괘종시계. 째깍 소리도 나지 않는다.');return;}var p=Math.sin(GT*2.2)*.5;if(Math.abs(p)<.12){getProb(2,'추가 한가운데 오는 순간 꽉 붙잡았다! 추 뒤에 붙어 있던 사진이 떨어졌다.');}else{toast('추가 휙휙 흔들린다. 추가 한가운데를 지나는 순간을 노려 붙잡자.');tone(600,.05,'square',.04);}}},
+  {id:'fire',name:'초록 유령불 벽난로',x:800,y:FL-200,w:200,h:200,draw:function(o,t){R(790,FL-210,220,20,'#4a3a32');R(800,FL-190,200,190,'#2a201c');R(830,FL-150,140,150,'#0a0606');if(!F('fire')){for(var i=0;i<3;i++){var h=40+Math.sin(t*8+i)*10;ctx.fillStyle='rgba(120,255,160,.8)';ctx.beginPath();ctx.moveTo(860+i*40,FL);ctx.quadraticCurveTo(870+i*40,FL-h*1.5,880+i*40,FL);ctx.fill();}}else{EL(900,FL-6,50,6,'#3a3030');}},act:function(){if(F('fire')){toast('유령불이 꺼진 벽난로. 재만 남았다.');return;}if(!lit(900,FL-60)){toast('어두워서 벽난로 안이 잘 보이지 않는다. 손전등을 비춰 보자.');return;}S.flame++;save();tone(500+S.flame*100,.15,'sine');if(S.flame<3){toast(['빛을 비추며 손을 휘젓자 유령불 하나가 깜짝 놀라 사라졌다!','또 하나가 사라졌다! 하나 남았다.'][S.flame-1]);return;}setF('fire');toast('마지막 유령불까지 사라지자 잿더미 속에서 사진 한 장이 보인다!');}},
+  card(3,900,FL-14,function(){return F('fire');}),
+  {id:'mantel',name:'벽난로 위 촛대들',x:800,y:FL-260,w:200,h:50,draw:function(o,t){for(var i=0;i<12;i++){var x=810+i*16;R(x,FL-240,6,26,'#efe6d2');if(S.cand.indexOf(i+2)>=0||F('s3')){ctx.fillStyle='#ffb347';ctx.beginPath();ctx.ellipse(x+3,FL-246,3,6,0,0,7);ctx.fill();}}},act:function(){openCandles();}},
+  {id:'board',name:'삐걱이는 마룻바닥',x:1080,y:FL-14,w:90,h:24,draw:function(o){R(1080,FL-4,90,8,F('board')?'#1a0c06':'#5a3a22');},act:function(){if(F('board')){toast('뜯겨 나간 마룻바닥.');return;}S.stomp++;save();tone(160,.2,'sawtooth',.06);shakeT=.15;if(S.stomp<3){toast(['삐걱! 발밑 마루가 들썩인다.','끼이익! 마루가 거의 빠질 것 같다.'][S.stomp-1]);return;}setF('board');toast('쾅! 세 번째로 밟자 마루가 빠지며 그 아래 숨겨진 사진이 드러났다.');}},
+  card(4,1125,FL-20,function(){return F('board');}),
+  {id:'mirror',name:'금 간 거울',x:1380,y:FL-280,w:90,h:200,draw:function(o,t){RR(1380,FL-280,90,200,40,'#5a3a1e','#2a1608',4);RR(1388,FL-272,74,184,34,'#3a4652');LN(1400,FL-250,1440,FL-160,'rgba(255,255,255,.4)',1.5);if(F('mirror')&&!found(5)){ctx.globalAlpha=.7;R(1415,FL-200,20,24,'#efe6d2');ctx.globalAlpha=1;}},act:function(){if(found(5)){toast('거울 속에는 이제 나만 비친다.');return;}if(lit(1425,FL-180)){toast('거울에 손전등 빛이 반사되어 눈이 부시다! 아무것도 보이지 않는다. 불빛을 거울에서 돌려 보자.');return;}if(!F('mirror')){setF('mirror');eerie();toast('빛을 돌리자… 거울 속 어둠에 내 뒤에 선 소녀 유령이 비친다! 소녀가 거울 속에서 사진을 내밀었다.');return;}getProb(5,'거울 속 소녀가 내민 사진을 받았다. 차가운 손가락이 스쳤다.');}},
+  {id:'kids',name:'맴도는 유령 아이들',x:1520,y:FL-170,w:200,h:170,draw:function(o,t){for(var i=0;i<6;i++){var a=t*.8+i*Math.PI/3;var x=1620+Math.cos(a)*80,y=FL-80+Math.sin(a)*14;ghost(x,y,.9,F('s1')?.9:.45+.4*lightA(x,y-30),t,sg(KIDS[i]));}},act:function(){openKids();}},
+  {id:'piano',name:'유령 피아노',x:1760,y:FL-150,w:160,h:150,draw:function(o,t){R(1760,FL-150,160,80,'#140c0c');R(1765,FL-75,150,20,'#efe6d2');for(var i=0;i<14;i++)LN(1765+i*10.7,FL-75,1765+i*10.7,FL-55,'#333',1);R(1770,FL-55,10,55,'#140c0c');R(1900,FL-55,10,55,'#140c0c');},act:function(){openPiano();}},
+  {id:'stairs',name:'2층으로 가는 계단',x:1960,y:FL-240,w:240,h:240,draw:function(o,t){var n=['s1','s2','s3','s4','s5'].filter(F).length;for(var i=0;i<5;i++){C(1990+i*24,FL-60,8,i<n?'#7ed37e':'#9e1b24','#000');}},act:function(){stairs();}}
+ ]};
+function lightA(x,y){return lit(x,y)?1:.08;}
+/* ===== ROOM 1 : 2F ===== */
+var GH=[{v:'√5',x:1000},{v:'−√3',x:1080},{v:'1.5',x:1160},{v:'√10',x:1240},{v:'−2',x:1320}];var GH_ORDER=[3,0,2,1,4];
+ROOMS[1]={w:2000,start:80,intro:'2층. 어린아이 웃음소리가 들린다. 장난감이 흩어진 아이 방, 그 너머로 긴 복도와 서재, 그리고 낡은 엘리베이터가 있다.',
+ draw:function(t){var w=2000;wallpaper(w,'#2a1e2a','#6a4a6a');floor(w,'#3a2a1e');windowW(620,80,110,150,t);windowW(1500,80,110,150,t);
+  R(940,FL-300,4,300,'#000');R(1420,FL-300,4,300,'#000');TX('복도',1180,40,16,'#6a5a5a');
+  RR(1820,FL-280,150,280,4,'#2a2a2e','#888',3);R(1893,FL-280,4,280,'#555');TX('▲▼',1990,FL-160,14,'#c9a227');},
+ objs:[
+  {id:'musicbox',name:'오르골',x:220,y:FL-80,w:70,h:80,draw:function(o,t){RR(225,FL-50,60,50,4,'#7a3a4a','#2a0c14',2);if(F('mbox')&&!found(6)){ctx.save();ctx.translate(255,FL-70);ctx.rotate(t*3);EL(0,0,12,4,'#ffd0e0');ctx.restore();C(255,FL-82,5,'#ffd0e0');}},act:function(){if(found(6)){toast('오르골이 조용하다.');return;}S.wind=(S.wind||0)+1;save();tone(700+S.wind*80,.15,'triangle');if(S.wind<5){toast('끼릭… 태엽을 감았다. ('+S.wind+'/5)');return;}if(!F('mbox')){setF('mbox');eerie();toast('태엽을 끝까지 감자 오르골이 저절로 열리며 발레리나 인형이 돌기 시작한다. 받침 아래 사진이 보인다!');return;}getProb(6);}},
+  {id:'mbtake',name:'오르골 받침 아래',x:290,y:FL-30,w:30,h:30,show:function(){return F('mbox')&&!found(6);},draw:function(o,t){photo(305,FL-16,t,6);},act:function(){getProb(6,'돌아가는 오르골 받침 아래에서 사진을 꺼냈다.');}},
+  {id:'blocks',name:'블록 탑 일곱 개',x:420,y:FL-120,w:200,h:120,draw:function(o,t){for(var i=0;i<7;i++){var down=S.blk.indexOf(i)>=0||(F('p6')&&[2,4,5].indexOf(i)>=0);var x=425+i*27;if(down){R(x-6,FL-12,24,12,['#c84a3a','#3a6ac8','#c8a23a'][i%3]);}else for(var j=0;j<4;j++)R(x,FL-24-j*24,20,22,['#c84a3a','#3a6ac8','#c8a23a'][(i+j)%3]);}},act:function(){openBlocks();}},
+  card(7,650,FL-20,function(){return F('p6');}),
+  {id:'dolls',name:'흔들의자와 인형들',x:700,y:FL-110,w:220,h:110,draw:function(o,t){var cols=['#9e1b24','#2a4a8a','#efe6d2','#111'];for(var i=0;i<4;i++){var x=710+i*52;ctx.save();ctx.translate(x+20,FL);ctx.rotate(Math.sin(t*1.5+i)*.06);R(-18,-40,36,8,cols[i]);R(-18,-80,6,44,cols[i]);EL(0,0,22,4,null,cols[i]);ctx.restore();}for(var k=0;k<5;k++){var c=S.dolls[k];var dx=c<0?690+k*10:710+c*52+20+(k%2)*6-3;C(dx,FL-62-(c<0?0:4),7,'#f2d2c0');R(dx-6,FL-55,12,14,'#c87a9a');}},act:function(){openDolls();}},
+  card(8,930,FL-20,function(){return F('p7');}),
+ ].concat(GH.map(function(g,i){return{id:'gh'+i,name:'숨은 유령',x:g.x-35,y:FL-170,w:70,h:150,ghost:1,show:function(){return !F('p8')&&S.gh.indexOf(i)<0;},draw:function(o,t){ghost(g.x,FL-70-i%2*30,1.3,found(8)?lightA(g.x,FL-100):lightA(g.x,FL-100)*.6,t,found(8)?g.v:null);},act:function(){ghostAct(i);}};})).concat([
+  card(9,1390,FL-20,function(){return F('p8');}),
+  {id:'thermo',name:'측정관 다섯 개',x:1450,y:FL-280,w:200,h:150,draw:function(o,t){var vals=[[Math.SQRT2+1,'√2+1'],[3,'3'],[Math.sqrt(5),'√5'],[Math.SQRT2+Math.sqrt(3),'√2+√3'],[4-Math.SQRT2,'4−√2']];vals.forEach(function(v,i){var x=1470+i*38;RR(x,FL-280,18,130,9,'#efe6d2','#333');C(x+9,FL-150,11,'#9e1b24');R(x+6,FL-150-(v[0]-1.5)*55,6,(v[0]-1.5)*55,'#9e1b24');TX(v[1],x+9,FL-292,9,'#c9b99a','"DejaVu Serif",serif');});},act:function(){openThermo();}},
+  card(10,1680,FL-20,function(){return F('p9');}),
+  {id:'lift1',name:'유령 엘리베이터',x:1820,y:FL-280,w:150,h:280,act:function(){openLift(10);}}
+ ])};
+/* ===== ROOM 2 : B2 banquet ===== */
+var PLATES=[['+√3',Math.sqrt(3)],['+4√3',4*Math.sqrt(3)],['−2√3',-2*Math.sqrt(3)],['−3√3',-3*Math.sqrt(3)],['+3√2',3*Math.SQRT2],['−√2',-Math.SQRT2],['−4√2',-4*Math.SQRT2],['+2√2',2*Math.SQRT2]];
+ROOMS[2]={w:2000,start:220,intro:'지하 2층 연회장. 긴 식탁에 유령 손님들이 앉아 있다. 식탁 한가운데 은빛 덮개가 덮인 접시가 있다.',
+ draw:function(t){var w=2000;wallpaper(w,'#2a1414','#7a2a2a');floor(w,'#2a1a14');
+  RR(60,FL-280,150,280,4,'#2a2a2e','#888',3);R(133,FL-280,4,280,'#555');
+  for(var i=0;i<3;i++){var x=500+i*220;LN(x,0,x,60,'#555',2);C(x,70,26,null,'#c9a227',3);for(var k=-2;k<=2;k++){R(x+k*12-2,52,4,14,'#efe6d2');}}
+  R(380,FL-110,560,16,'#4a2a16');R(400,FL-94,14,94,'#2a160c');R(906,FL-94,14,94,'#2a160c');
+  var away=(t%6)>3.6;for(var g=0;g<4;g++){var gx=430+g*150;ghost(gx,FL-140,1.1,.25+.6*lightA(gx,FL-170),t);if(lightA(gx,FL-170)>.5){ctx.save();ctx.globalAlpha=.9;C(gx+(away?-10:0),FL-178,5,away?'#111':'#9e1b24');ctx.restore();}}
+  RR(1080,FL-260,180,260,2,'#5a2a1e','#2a0c06',2);for(var r=0;r<9;r++)for(var c=0;c<5;c++)R(1084+c*36+(r%2)*18-(r%2?18:0),FL-256+r*28,32,24,'#7a3a2a');
+  RR(1350,FL-300,140,300,4,'#1a1410','#3a2a22',3);for(var b=0;b<12;b++)EL(1370+(b%4)*32,FL-260+Math.floor(b/4)*40,10,14,'#3a1a2a','#000');
+  R(1620,FL-260,260,260,'#1a1010');for(var p=0;p<9;p++)R(1630+p*28,FL-250,14,120,'#9a8a6a');R(1630,FL-110,240,20,'#efe6d2');},
+ objs:[
+  {id:'lift2',name:'유령 엘리베이터',x:60,y:FL-280,w:150,h:280,act:function(){openLift(15);}},
+  {id:'cloche',name:'은빛 덮개',x:630,y:FL-150,w:70,h:40,show:function(){return !found(11);},draw:function(o,t){ctx.fillStyle='#c9ced6';ctx.beginPath();ctx.arc(665,FL-112,30,Math.PI,0);ctx.fill();C(665,FL-145,5,'#c9ced6');},act:function(){if((GT%6)>3.6){getProb(11,'유령 손님들이 고개를 돌린 틈에 덮개를 들어 올렸다! 접시 위에 사진이 있다.');}else{scare('유령 손님들의 빨간 눈이 일제히 나를 노려본다! 얼른 손을 뺐다. 손님들이 고개를 돌릴 때를 노리자.');}}},
+  {id:'table',name:'연회 식탁',x:380,y:FL-120,w:240,h:30,act:function(){openPlates();}},
+  card(12,980,FL-20,function(){return F('p11');}),
+  {id:'bricks',name:'벽돌 벽',x:1080,y:FL-260,w:180,h:260,act:function(){openBricks();}},
+  card(13,1300,FL-20,function(){return F('p12');}),
+  {id:'cellar',name:'와인 저장고 온도 조절기',x:1350,y:FL-300,w:140,h:300,act:function(){openTemp();}},
+  card(14,1560,FL-20,function(){return F('p13');}),
+  {id:'organ',name:'유령 오르간',x:1620,y:FL-260,w:260,h:260,act:function(){openOrgan();}},
+  card(15,1920,FL-20,function(){return F('p14');})
+ ]};
+/* ===== ROOM 3 : B1 crypt ===== */
+ROOMS[3]={w:1800,start:120,intro:'지하 1층 납골당. 관 네 개가 나란히 놓여 있다. 저 끝에 바깥으로 이어지는 듯한 철문이 보인다.',
+ draw:function(t){var w=1800;R(0,0,w,FL,'#16161a');for(var x=0;x<w;x+=60)for(var y=0;y<FL;y+=30)ctx.strokeStyle='rgba(255,255,255,.04)',ctx.strokeRect(x+(y/30%2)*30,y,60,30);floor(w,'#1e1a18');
+  RR(40,FL-280,150,280,4,'#2a2a2e','#888',3);
+  RR(1600,FL-300,170,300,6,'#2a2a2a','#5a5a5a',4);for(var i=0;i<6;i++)LN(1615+i*28,FL-295,1615+i*28,FL,'#4a4a4a',4);if(F('p18')){TX('?',1685,FL-320,20,'#ffe9a8');}},
+ objs:[
+  {id:'lift3',name:'유령 엘리베이터',x:40,y:FL-280,w:150,h:280,act:function(){toast('엘리베이터는 더 이상 움직이지 않는다. 납골당 끝의 철문으로 나가야 한다.');}}
+ ].concat([0,1,2,3].map(function(i){var x=260+i*150;return{id:'coffin'+i,name:'관',x:x,y:FL-60,w:120,h:60,draw:function(o,t){var open=F('coffin')&&i===2;ctx.fillStyle=open?'#1a0c06':'#3a2414';ctx.beginPath();ctx.moveTo(x,FL-30);ctx.lineTo(x+20,FL-56);ctx.lineTo(x+100,FL-56);ctx.lineTo(x+120,FL-30);ctx.lineTo(x+100,FL);ctx.lineTo(x+20,FL);ctx.closePath();ctx.fill();ctx.strokeStyle='#0a0402';ctx.lineWidth=2;ctx.stroke();if(!open){LN(x+60,FL-48,x+60,FL-10,'#7a5a3a',3);LN(x+48,FL-34,x+72,FL-34,'#7a5a3a',3);}},act:function(){knock(i);}};})).concat([
+  card(16,620,FL-80,function(){return F('coffin');}),
+  {id:'tombs',name:'비석 셋',x:900,y:FL-120,w:160,h:120,draw:function(o,t){for(var i=0;i<3;i++){var x=905+i*52;ctx.fillStyle='#5a5a60';ctx.beginPath();ctx.moveTo(x,FL);ctx.lineTo(x,FL-80);ctx.arc(x+22,FL-80,22,Math.PI,0);ctx.lineTo(x+44,FL);ctx.fill();TX(['√2','√8','√3'][i],x+22,FL-60,12,'#ddd','"DejaVu Serif",serif');}},act:function(){openTombs();}},
+  card(17,1090,FL-20,function(){return F('p16');}),
+  {id:'cgrid',name:'바닥 촛불진',x:1140,y:FL-30,w:180,h:30,draw:function(o,t){for(var i=0;i<6;i++)for(var j=0;j<2;j++){var on=F('p17')||(S.grid.length&&S.grid.indexOf(j*6+i)>=0);C(1150+i*28,FL-6-j*10,4,on?'#ffb347':'#3a3030');}},act:function(){openGrid();}},
+  card(18,1350,FL-20,function(){return F('p17');}),
+  {id:'lanterns',name:'해의 등불과 달의 등불',x:1400,y:FL-200,w:140,h:200,draw:function(o,t){LN(1430,FL-200,1430,FL-150,'#555',2);LN(1510,FL-200,1510,FL-150,'#555',2);RR(1415,FL-150,30,40,4,F('p18')?'#ffb347':'#3a3030','#c9a227',2);RR(1495,FL-150,30,40,4,F('p18')?'#9fc6ff':'#3a3030','#9fc6ff',2);TX('☀',1430,FL-96,14,'#c9a227');TX('☾',1510,FL-96,14,'#9fc6ff');for(var k=0;k<4;k++){var a=t+k*1.6;C(1470+Math.cos(a)*30,FL-60+Math.sin(a)*12,5,'rgba(160,220,255,.7)');}},act:function(){openLanterns();}},
+  card(19,1570,FL-20,function(){return F('p18');}),
+  {id:'irondoor',name:'바깥으로 통하는 철문',x:1600,y:FL-300,w:170,h:300,act:function(){openRitual();}}
+ ])};
+/* ===== player & light ===== */
+var P={x:120,face:1,walkTo:null,pend:null,step:0};
+var keys={left:0,right:0},mouse=null,cam=0,GT=0;
+function hand(){return[P.x+P.face*12,FL-58];}
+function aim(){if(mouse)return[mouse.x,mouse.y];var h=hand();return[h[0]+P.face*300,h[1]+10];}
+function lit(x,y){var h=hand(),dx=x-h[0],dy=y-h[1],d=Math.hypot(dx,dy);if(d<95)return true;if(d>480)return false;var a=aim(),ang=Math.atan2(a[1]-h[1],a[0]-h[0]),an=Math.atan2(dy,dx),df=Math.abs(((an-ang)+Math.PI*3)%(Math.PI*2)-Math.PI);return df<.36;}
+function cx(o){return o.x+o.w/2;}
+function near(o){return Math.abs(P.x-cx(o))<o.w/2+46;}
+function visible(o){return !o.ghost||lit(cx(o),o.y+o.h/2);}
+/* shine triggers */
+var shine={};
+function updateShine(dt){if(S.r===0&&!F('butler')){if(lit(315,FL-90)){shine.b=(shine.b||0)+dt;if(shine.b>1.4){setF('butler');eerie();toast('유령 집사가 빛을 견디지 못하고 "끄아아…" 사라졌다! 쥐고 있던 사진이 바닥에 떨어졌다.');}}else shine.b=Math.max(0,(shine.b||0)-dt);}}
+/* ===== render ===== */
+var dk=document.createElement('canvas');dk.width=VW;dk.height=VH;var dx=dk.getContext('2d');
+function render(t){var Rm=room();ctx.fillStyle='#000';ctx.fillRect(0,0,VW,VH);ctx.save();var sh=shakeT>0?Math.sin(t*90)*shakeT*10:0;if(shakeT>0)shakeT-=1/60;ctx.translate(-Math.round(cam)+sh,0);
+ Rm.draw(t);var os=objs();os.forEach(function(o){if(!o.photo&&o.draw)o.draw(o,t);});os.forEach(function(o){if(o.photo)o.draw(o,t);});
+ drawPlayer(t);ctx.restore();
+ // darkness
+ dx.globalCompositeOperation='source-over';dx.clearRect(0,0,VW,VH);var flash=(t%11)>10.6||flashT>0;if(flashT>0)flashT-=1/60;dx.fillStyle=flash?'rgba(10,10,20,.45)':'rgba(4,3,6,.86)';dx.fillRect(0,0,VW,VH);
+ dx.globalCompositeOperation='destination-out';var h=hand(),hx=h[0]-cam,hy=h[1];var g=dx.createRadialGradient(hx,hy,10,hx,hy,120);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(1,'rgba(0,0,0,0)');dx.fillStyle=g;dx.beginPath();dx.arc(hx,hy,120,0,7);dx.fill();
+ var a=aim(),ang=Math.atan2(a[1]-h[1],a[0]-cam-hx+cam);ang=Math.atan2(a[1]-h[1],a[0]-h[0]);var g2=dx.createRadialGradient(hx,hy,20,hx,hy,480);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(.7,'rgba(0,0,0,.85)');g2.addColorStop(1,'rgba(0,0,0,0)');dx.fillStyle=g2;dx.beginPath();dx.moveTo(hx,hy);dx.arc(hx,hy,480,ang-.38,ang+.38);dx.closePath();dx.fill();
+ ctx.drawImage(dk,0,0,VW,VH);
+ ctx.save();ctx.globalCompositeOperation='lighter';var g3=ctx.createRadialGradient(hx,hy,10,hx,hy,420);g3.addColorStop(0,'rgba(255,230,160,.18)');g3.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=g3;ctx.beginPath();ctx.moveTo(hx,hy);ctx.arc(hx,hy,420,ang-.38,ang+.38);ctx.closePath();ctx.fill();ctx.restore();
+ // hover / nearest
+ var hl=[];if(hover&&visible(hover))hl.push([hover,1]);var nb=nearest();if(nb&&nb!==hover)hl.push([nb,0]);
+ hl.forEach(function(q){var o=q[0],X=o.x-cam,Y=o.y;ctx.setLineDash([4,5]);ctx.strokeStyle=q[1]?'rgba(239,230,210,.9)':'rgba(255,233,168,.8)';ctx.lineWidth=1.5;ctx.strokeRect(X-3,Y-3,o.w+6,o.h+6);ctx.setLineDash([]);var lab=o.name+(q[1]?'':'  [E]');ctx.font='14px Hahmlet,serif';var w=ctx.measureText(lab).width+16,lx=Math.max(4,Math.min(VW-w-4,X+o.w/2-w/2)),ly=Math.max(4,Y-30);ctx.fillStyle='rgba(10,8,9,.9)';ctx.fillRect(lx,ly,w,24);ctx.strokeStyle='#5a2a2e';ctx.strokeRect(lx,ly,w,24);TX(lab,lx+w/2,ly+12,14,'#efe6d2');});
+ // vignette
+ var vg=ctx.createRadialGradient(VW/2,VH/2,200,VW/2,VH/2,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);}
+function drawPlayer(t){var x=P.x,y=FL,f=P.face,sw=P.walking?Math.sin(P.step)*6:0;ctx.save();ctx.translate(x,y);EL(0,0,16,4,'rgba(0,0,0,.5)');
+ LN(-5,-30,-5-sw,0,'#2a2a3a',6);LN(5,-30,5+sw,0,'#2a2a3a',6);RR(-13,-66,26,38,6,'#6a3a2a');R(-13,-40,26,6,'#3a2014');C(0,-78,12,'#f2d2b0');ctx.fillStyle='#3a2014';ctx.beginPath();ctx.arc(0,-82,12.5,Math.PI,0);ctx.fill();C(f*5,-78,1.8,'#111');
+ var h=hand(),a=aim();var ang=Math.atan2(a[1]-h[1],a[0]-h[0]);ctx.save();ctx.translate(f*12,-58);ctx.rotate(ang);RR(-4,-4,22,8,3,'#555','#222');C(18,0,4,'#fff6c0');ctx.restore();LN(f*4,-58,f*12,-58,'#6a3a2a',6);ctx.restore();}
+function nearest(){var best=null,bd=1e9;objs().forEach(function(o){if(!near(o)||!visible(o))return;var d=Math.abs(P.x-cx(o))-(o.photo?40:0);if(d<bd){bd=d;best=o;}});return best;}
+var hover=null;
+function update(dt){var Rm=room();P.walking=false;
+ if(!isOpen()&&!screensOn()&&!fading){var v=(keys.right-keys.left);if(v){P.walkTo=null;P.pend=null;}else if(P.walkTo!=null){var d=P.walkTo-P.x;if(Math.abs(d)<6){P.walkTo=null;if(P.pend){var o=P.pend;P.pend=null;if(near(o)&&visible(o))o.act(o);}}else v=Math.sign(d);}
+  if(v){P.x+=v*210*dt;P.walking=true;P.step+=dt*12;if(!mouse)P.face=v;if(Math.floor(P.step/Math.PI)!==Math.floor((P.step-dt*12)/Math.PI))tone(120,.03,'square',.02);}
+  P.x=Math.max(30,Math.min(Rm.w-30,P.x));if(mouse)P.face=mouse.x>=P.x?1:-1;updateShine(dt);}
+ cam=Math.max(0,Math.min(Rm.w-VW,P.x-VW/2));}
+var last=0;function frame(ts){var t=ts/1000,dt=Math.min(.05,t-(last||t));last=t;GT=t;update(dt);render(t);requestAnimationFrame(frame);}
+/* ===== modal ===== */
+var veil=$('veil'),cardEl=$('card');
+function hd(t){return '<div class="hd"><h2 id="cTitle">'+t+'</h2><button class="x" type="button" id="xBtn" aria-label="닫기">×</button></div>';}
+function openCard(h,wide){cardEl.className=wide?'wide':'';cardEl.innerHTML=h;veil.hidden=false;keys.left=keys.right=0;P.walkTo=null;var x=$('xBtn');if(x)x.onclick=closeCard;}
+function closeCard(){veil.hidden=true;cardEl.innerHTML='';renderUI();try{cv.focus({preventScroll:true});}catch(e){}}
+function isOpen(){return !veil.hidden;}
+function screensOn(){return !$('intro').hidden||!$('win').hidden;}
+veil.addEventListener('click',function(e){if(e.target===veil)closeCard();});
+function msg(t,ok){var m=$('msg');if(!m)return;m.className='msg '+(ok?'good':'bad');m.innerHTML=t;if(!ok){cardEl.classList.remove('shake');void cardEl.offsetWidth;cardEl.classList.add('shake');}}
+function foot(main){return '<p class="msg" id="msg" role="status"></p><div class="row">'+(main||'')+'<button class="btn ghost" id="okBtn" type="button">닫기</button></div>';}
+function bindOk(){$('okBtn').onclick=closeCard;}
+function lead(t){return '<p class="lead">'+t+'</p>';}
+function needPhoto(k,t){if(found(k))return false;toast(t);return true;}
+function frc(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
+function riddle(k){return NOTE[k].replace(/\n/g,'<br>')+'<span class="sig">— 밤그림자 가문</span>';}
+function showProb(k,ld){var b=S.burn.indexOf(k)>=0;
+ openCard(hd('낡은 사진 · '+k)+(ld?lead(ld):'')+'<div class="photo"><div class="polaroid"><div class="pq">'+PROB[k]+'</div></div><div><div class="back'+(b?'':' hidden')+'" id="back">'+(b?riddle(k):'<div>사진 뒷면은 텅 비어 보인다.<br>하지만 희미하게 촛농 냄새가 난다.<br><br><button class="btn" id="burnBtn" type="button">🕯 촛불에 뒷면 비추기</button></div>')+'</div></div></div>'+foot(),true);bindOk();
+ if(!b)$('burnBtn').onclick=function(){S.burn.push(k);save();eerie();var e=$('back');e.className='back reveal';e.innerHTML=riddle(k);};
+ if(F(SOLVED[k]))msg('이 사진의 수수께끼는 이미 풀었다.',true);}
+function getProb(k,ld){var nw=!found(k);if(nw){S.probs.push(k);save();good();}showProb(k,nw?(ld||'낡은 사진을 찾았다! 앞면의 문제를 풀고, 뒷면을 촛불에 비춰 보자.'):'이미 챙긴 사진이다.');renderUI();}
+/* generic multi-select */
+function multi(title,ld,items,key,correct,onOk,okMsg,badFn,btn){var st=S[key];if(!Array.isArray(st))st=S[key]=[];
+ function draw(){openCard(hd(title)+lead(ld)+'<div class="wg"><div class="row">'+items.map(function(it,i){return '<button class="opt'+(st.indexOf(i)>=0?' on':'')+'" data-i="'+i+'" type="button">'+it+'</button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">'+(btn||'확인')+'</button>'));bindOk();
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,p=st.indexOf(i);if(p>=0)st.splice(p,1);else st.push(i);save();tone(500,.05,'square',.04);draw();};});
+  $('goBtn').onclick=function(){var ok;if(typeof correct==='function')ok=correct(st);else{var a=st.slice().sort(function(x,y){return x-y;}).join(),c=correct.slice().sort(function(x,y){return x-y;}).join();ok=a===c;}if(ok){onOk();msg(okMsg,true);}else{msg(badFn(st));scare(false);}};}draw();}
+/* generic sequence */
+function seq(title,ld,items,order,key,onOk,okMsg,badMsg){var st=S[key]||(S[key]=[]);
+ function draw(){openCard(hd(title)+lead(ld)+'<div class="wg"><div class="row">'+items.map(function(it,i){var p=st.indexOf(i);return '<button class="opt'+(p>=0?' done':'')+'" data-i="'+i+'" type="button">'+(p>=0?'<b>'+(p+1)+'</b> ':'')+it+'</button>';}).join('')+'</div></div>'+foot('<button class="btn ghost" id="rs" type="button">처음부터</button>'));bindOk();
+  $('rs').onclick=function(){st.length=0;save();draw();};
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(st.indexOf(i)>=0)return;st.push(i);var n=st.length;tone(400+n*80,.12,'triangle');if(st[n-1]!==order[n-1]){st.length=0;save();draw();msg(badMsg);scare(false);return;}save();if(n===order.length){onOk();draw();msg(okMsg,true);return;}draw();};});}draw();}
+/* ===== ROOM 0 puzzles ===== */
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function openKids(){if(F('s1')){toast('유령 아이들이 짝을 지어 즐겁게 춤춘다.');return;}if(!found(1)){toast('유령 아이 여섯이 수를 하나씩 쥐고 빙글빙글 맴돈다. 무엇을 원하는 걸까?');return;}
+ var pair=S.pair||(S.pair=[-1,-1,-1,-1,-1,-1]),sel=-1;
+ function draw(){var cols=['#9e1b24','#2a4a8a','#3a6a3a'];openCard(hd('유령 아이들의 춤')+lead('아이를 하나 고르고, 짝이 될 아이를 고르면 손을 잡는다. 손을 잡은 아이를 다시 누르면 손을 놓는다.')+'<div class="wg"><div class="row">'+KIDS.map(function(n,i){var p=pair[i];return '<button class="opt'+(sel===i?' on':'')+'" data-i="'+i+'" type="button" style="font-size:22px;min-width:70px;'+(p>=0?'border:3px solid '+cols[Math.min(i,p)%3]:'')+'">👻 '+sg(n)+'</button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">춤 시작</button>'));bindOk();
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(pair[i]>=0){var j=pair[i];pair[i]=-1;pair[j]=-1;sel=-1;save();draw();return;}if(sel<0){sel=i;draw();return;}if(sel===i){sel=-1;draw();return;}pair[i]=sel;pair[sel]=i;sel=-1;tone(600,.08,'triangle');save();draw();};});
+  $('goBtn').onclick=function(){if(pair.indexOf(-1)>=0){msg('아직 짝이 없는 아이가 있다.');return;}var bad=[];for(var i=0;i<6;i++)if(i<pair[i]&&!(KIDS[i]===KIDS[pair[i]]*KIDS[pair[i]]||KIDS[pair[i]]===KIDS[i]*KIDS[i]))bad.push(sg(KIDS[i])+'와 '+sg(KIDS[pair[i]]));
+   if(!bad.length){setF('s1');good();msg('세 쌍이 모두 손을 잡고 빙글빙글 춤을 춘다! 계단의 자물쇠 하나가 풀렸다.',true);}else{msg(bad.join(', ')+' 짝은 서로 밀쳐 낸다. 한쪽이 다른 쪽의 제곱근이 아니다!');scare(false);}};}
+ draw();}
+function openKeys(){if(F('s2')){toast('열쇠를 모두 챙겼다.');return;}if(!found(2)){toast('식이 새겨진 열쇠 열 개가 걸려 있다.');return;}
+ var ks=['√25','−√25','(√5)²','−√(5²)','√((−5)²)','−√((−5)²)','(−√5)²','−(√5)²','√(5²)','|−5|'];
+ multi('현관 열쇠걸이','값이 −5인 식이 새겨진 열쇠를 모두 고르자. 다시 누르면 제자리에 건다.',ks.map(function(n){return '🗝 '+n;}),'keys',[1,3,5,7],function(){setF('s2');good();},'열쇠 꾸러미가 짤랑이며 계단의 자물쇠 하나가 풀렸다!',function(st){return '끼야아악! 열쇠들이 비명을 지른다. 값이 −5인 식만 골라야 한다. 근호 앞의 부호와 제곱의 위치를 살펴보자.';},'열쇠 챙기기');}
+function openCandles(){if(F('s3')){toast('네 촛불이 타오른다.');return;}if(!found(3)){toast('수가 새겨진 초 열두 개가 벽난로 위에 서 있다.');return;}
+ var ns=['√9','√2','0.5','√('+frc(1,4)+')','−√16','π','√15','√8','√25','√0.09','−1.2','√49'];
+ multi('벽난로 위 촛대','무리수가 새겨진 촛대에 불을 붙이자. 다시 누르면 끈다.',ns.map(function(n){return '🕯 '+n;}),'candIdx',[1,5,6,7],function(){setF('s3');good();S.cand=[3,7,8,9];save();},'네 촛불이 동시에 파랗게 타오르며 계단의 자물쇠 하나가 풀렸다!',function(){return '훅— 유령이 촛불을 모두 꺼 버렸다. 유리수가 섞였거나 무리수가 빠졌다. 근호 안의 수가 어떤 수의 제곱인지 살펴보자.';},'불 붙이기');}
+function openPiano(){if(F('s4')){toast('피아노가 혼자서 조용히 곡을 연주한다.');return;}if(!found(4)){toast('먼지 쌓인 피아노. 건반에 1부터 16까지 숫자가 적혀 있다.');return;}
+ var seqA=[10,11,12,13,14,15],pl=[];
+ function draw(){openCard(hd('유령 피아노')+lead('4번 문제의 x의 값을 작은 수부터 차례로 연주하자. 틀린 음이 나면 처음부터다.')+'<div class="wg"><div class="keyb">'+Array.from({length:16},function(_,i){return '<div class="pk'+(pl.indexOf(i+1)>=0?' hit':'')+'" data-n="'+(i+1)+'" role="button" tabindex="0">'+(i+1)+'</div>';}).join('')+'</div><p style="text-align:center;margin:8px 0 0">연주한 음: '+(pl.join(' · ')||'-')+'</p></div>'+foot());bindOk();
+  cardEl.querySelectorAll('[data-n]').forEach(function(e){e.onclick=function(){var n=+e.dataset.n;tone(220*Math.pow(2,n/12),.3,'triangle');pl.push(n);if(pl[pl.length-1]!==seqA[pl.length-1]){pl=[];draw();msg('끼기긱— 불협화음! 처음부터 다시.');scare(false);return;}if(pl.length===6){setF('s4');draw();good();msg('아름다운 곡이 흐르자 피아노 뚜껑 안쪽의 자물쇠가 풀렸다! 계단 자물쇠 하나가 열렸다.',true);return;}draw();};});}
+ draw();}
+function openUmb(){if(F('s5')){toast('뽑아 둔 우산들이 활짝 펼쳐져 있다.');return;}if(!found(5)){toast('우산 열두 개가 꽂혀 있다. 손잡이마다 숫자가 적혀 있다.');return;}
+ var us=[2,4,3,9,5,7,6,14,10,15,21,25],L=42;
+ function prod(st){return st.reduce(function(m,i){return m*us[i];},1);}
+ multi('현관 우산꽂이','뽑은 우산들의 수를 모두 곱하면 5번 문제의 x가 되어야 한다.',us.map(function(n){return '☂ '+n;}),'umb',function(st){return st.length>0&&prod(st)===L;},function(){setF('s5');good();},'뽑은 우산들이 저절로 펼쳐지며 빙글 돌더니, 계단 자물쇠 하나가 풀렸다!',function(st){var p=prod(st);if(!st.length)return '아직 우산을 하나도 뽑지 않았다.';if(L%p===0)return '우산들이 철컥 접히며 손을 문다! 곱이 모자라다.';if(p%L===0)return '우산들이 철컥 접히며 손을 문다! 곱이 넘친다.';return '우산들이 철컥 접히며 손을 문다! 곱이 x와 맞지 않는다.';},'우산 뽑기');}
+function stairs(){var n=['s1','s2','s3','s4','s5'].filter(F).length;if(n===5){go(1);return;}
+ openCard(hd('잠긴 계단')+lead('계단 입구에 자물쇠 다섯 개가 걸려 있다. 자물쇠마다 홀의 물건과 이어진 사슬이 달려 있다.')+'<div class="wg"><div class="row">'+[['s1','유령 아이들'],['s2','열쇠걸이'],['s3','벽난로 촛대'],['s4','피아노'],['s5','우산꽂이']].map(function(s){return '<span class="opt'+(F(s[0])?' done':'')+'">'+(F(s[0])?'🔓 ':'🔒 ')+s[1]+'</span>';}).join('')+'</div></div>'+foot());bindOk();}
+/* ===== ROOM 1 puzzles ===== */
+var BLK=['√2×√8','√12÷√3','√6×√3','√5×√20','√2×√7','√30÷√5','√48÷√3'];
+function openBlocks(){if(F('p6')){toast('남은 블록 탑들이 꼿꼿이 서 있다.');return;}if(needPhoto(6,'블록 탑 일곱 개에 곱셈식이 새겨져 있다.'))return;
+ openCard(hd('블록 탑 일곱 개')+lead('계산 결과가 무리수인 탑을 무너뜨리자. 탑을 다시 세우려면 "모두 다시 세우기".')+'<div class="wg"><div class="row">'+BLK.map(function(b,i){var d=S.blk.indexOf(i)>=0;return '<button class="opt'+(d?' off':'')+'" data-i="'+i+'" type="button" style="font-family:\'DejaVu Serif\',serif">'+(d?'💥 ':'🧱 ')+b+'</button>';}).join('')+'</div></div>'+foot('<button class="btn ghost" id="rs" type="button">모두 다시 세우기</button><button class="btn" id="goBtn" type="button">이대로 두기</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(S.blk.indexOf(i)>=0)return;if([0,1,3,6].indexOf(i)>=0){S.blk=[];save();openBlocks();msg('그 탑은 계산 결과가 유리수였다! 우르르… 무너진 탑들이 모두 다시 섰다.');scare(false);return;}S.blk.push(i);save();tone(150,.25,'sawtooth',.06);openBlocks();};});
+ $('rs').onclick=function(){S.blk=[];save();openBlocks();};
+ $('goBtn').onclick=function(){if(S.blk.slice().sort().join()==='2,4,5'){setF('p6');good();msg('유리수 탑만 남자 아이 방 구석에서 낄낄 웃음소리가 나더니 사진 한 장이 굴러 나왔다!',true);}else{msg('아직 무리수인 탑이 서 있다.');scare(false);}};}
+function openDolls(){if(F('p7')){toast('인형들이 흔들의자에서 흔들흔들.');return;}if(needPhoto(7,'흔들의자 네 개 앞에 인형 다섯(A~E)이 쓰러져 있다.'))return;
+ var ch=['빨간(자연수)','파란(음의 정수)','하얀(무리수)','검은(유리수)'],cc=['#9e1b24','#2a4a8a','#c9b99a','#111'];
+ openCard(hd('흔들의자와 인형')+lead('인형을 누를 때마다 앉는 의자가 바뀐다.')+'<div class="wg"><div class="row">'+['A','B','C','D','E'].map(function(n,i){var c=S.dolls[i];return '<button class="opt" data-i="'+i+'" type="button" style="min-width:120px;'+(c>=0?'border:3px solid '+cc[c]:'')+'">🧸 인형 '+n+'<br><small>'+(c<0?'(바닥)':ch[c])+'</small></button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">의자 흔들기</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.dolls[i]=(S.dolls[i]+2)%5-1;save();tone(500,.05,'square',.04);openDolls();};});
+ $('goBtn').onclick=function(){if(S.dolls.join()==='1,2,3,2,0'){setF('p7');good();msg('인형들이 일제히 까르르 웃더니, 검은 의자 밑에서 사진 한 장이 미끄러져 나왔다!',true);}else{msg('인형들이 고개를 홱 돌려 노려본다. 앉을 자리가 틀렸다.');scare(false);}};}
+function ghostAct(i){if(!found(8)){toast('희미한 유령이 어둠 속에서 나를 본다. 손에 무언가를 들고 있지만 너무 흐릿하다.');return;}
+ if(!lit(GH[i].x,FL-100)){toast('너무 어둡다. 손전등을 비춰야 붙잡을 수 있다.');return;}
+ var n=S.gh.length;if(GH_ORDER[n]!==i){S.gh=[];save();scare('유령이 깔깔 웃으며 흩어졌다! 모두 제자리로 돌아갔다. 순서가 틀렸다.');return;}
+ S.gh.push(i);save();tone(800-n*80,.2,'sine');if(S.gh.length===5){setF('p8');good();toast('다섯 유령을 모두 성불시켰다! 복도 끝에 사진 한 장이 남았다.');}else toast(GH[i].v+' 유령이 빛 속으로 사라졌다. ('+S.gh.length+'/5)');}
+function openThermo(){if(F('p9')){toast('측정관들이 얌전하다.');return;}if(needPhoto(9,'수가 적힌 측정관 다섯 개.'))return;
+ seq('서재의 측정관','작은 수부터 차례로 두드리자.',['√2+1','3','√5','√2+√3','4−√2'],[2,0,4,1,3],'th',function(){setF('p9');good();},'측정관 다섯 개가 차례로 "딩—" 울리더니 서재 책상 서랍이 열리며 사진이 나왔다!','쩍! 유리가 금 간다. 순서가 틀렸다. 처음부터.');}
+var FLOORS=[3,2,1,-1,-2,-3];
+function openLift(k){var here=S.r===1?2:-2;
+ openCard(hd('유령 엘리베이터')+lead('녹슨 단추판. 지금 있는 곳은 '+(here>0?here+'층':'지하 '+(-here)+'층')+'이다. 1층 단추는 부서져 있다.')+'<div class="wg"><div class="row" style="flex-direction:column">'+FLOORS.map(function(f){return '<button class="opt" data-f="'+f+'" type="button" style="min-width:160px">'+(f>0?f+'층':'지하 '+(-f)+'층 ('+f+'층)')+'</button>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){var f=+b.dataset.f;
+  if(!found(k)){msg('단추를 눌렀지만 엘리베이터가 "끼이익" 비명만 지른다. 어느 층으로 가야 할지 모른다.');return;}
+  if(k===10&&f===-2){setF('p10');closeCard();go(2);return;}if(k===15&&f===-1){setF('p15');closeCard();go(3);return;}
+  if(f===here){msg('이미 이 층이다.');return;}if(f===1){msg('1층 단추는 부서져 있다.');return;}
+  msg('문이 열리자 끝없는 어둠과 수많은 눈이… 비명을 지르며 닫힘 단추를 눌렀다!');scare(false);};});}
+/* ===== ROOM 2 puzzles ===== */
+function openPlates(){if(F('p11')){toast('유령 손님들이 조용히 식사 중이다.');return;}if(needPhoto(11,'긴 식탁 위에 수가 적힌 빈 접시 여덟 개가 있다.'))return;
+ function sum(side){var s=0;S.plate.forEach(function(p,i){if(p===side)s+=PLATES[i][1];});return Math.round(s*1e9)/1e9;}
+ openCard(hd('유령 연회 식탁')+lead('접시를 누를 때마다 "가운데 → 왼쪽 식탁 → 오른쪽 식탁" 순서로 옮겨진다.')+'<div class="wg"><div class="row">'+PLATES.map(function(p,i){var s=S.plate[i];return '<button class="opt" data-i="'+i+'" type="button" style="min-width:100px;'+(s===1?'background:#e8c9a0':s===2?'background:#c9d6e8':'')+'">🍽 '+p[0].replace(/(\d+)\/(\d+)/,function(_,a,b){return frc(a,b);})+'<br><small>'+['가운데','왼쪽','오른쪽'][s]+'</small></button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">연회 시작</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.plate[i]=(S.plate[i]+1)%3;save();tone(600,.05,'square',.04);openPlates();};});
+ $('goBtn').onclick=function(){var l=S.plate.filter(function(p){return p===1;}).length,r=S.plate.filter(function(p){return p===2;}).length;if(l!==4||r!==4){msg('양쪽 식탁에 접시를 네 개씩 놓아야 한다.');return;}if(Math.abs(sum(1))<1e-9&&Math.abs(sum(2))<1e-9){setF('p11');good();msg('두 식탁의 합이 모두 0! 유령 손님들이 잔을 들자 촛대 밑에서 사진 한 장이 떨어졌다.',true);}else{msg('유령 손님들이 접시를 내던진다! 합이 0이 아닌 식탁이 있다.');scare(false);}};}
+var BRK=[2,3,5,7,11,13];
+function openBricks(){if(F('p12')){toast('벽돌 벽에 구멍이 뚫려 있다.');return;}if(needPhoto(12,'오래된 벽돌 벽. 벽돌마다 수가 새겨져 있고, 맨 아래에 커다란 벽돌이 있다.'))return;
+ openCard(hd('벽돌 벽')+lead('벽돌을 누르면 쑥 들어갔다가 돌아온다. 몇 번 눌렀는지는 벽이 기억한다. 다 눌렀으면 맨 아래 큰 벽돌을 밀자.')+'<div class="wg"><div class="row">'+BRK.map(function(n,i){return '<button class="opt" data-i="'+i+'" type="button" style="min-width:80px;background:#c88a6a;color:#2a0c06;font-size:20px">'+n+'</button>';}).join('')+'</div></div>'+foot('<button class="btn ghost" id="rs" type="button">벽 흔들어 처음으로</button><button class="btn" id="goBtn" type="button">큰 벽돌 밀기</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if([0,1,2].indexOf(i)<0){S.brick=[0,0,0,0,0,0];save();msg('쿵! 벽 전체가 흔들리며 눌렀던 벽돌들이 모두 튀어나왔다. 처음부터.');scare(false);return;}S.brick[i]++;save();tone(200,.1,'square',.06);msg('벽돌 '+BRK[i]+'이 쑥 들어갔다 돌아왔다.',true);};});
+ $('rs').onclick=function(){S.brick=[0,0,0,0,0,0];save();msg('벽이 처음 상태로 돌아갔다.',true);};
+ $('goBtn').onclick=function(){if(S.brick.join()==='2,2,1,0,0,0'){setF('p12');good();msg('그르르릉… 큰 벽돌이 밀려나며 벽 속 비밀 칸에서 사진이 나왔다!',true);}else{S.brick=[0,0,0,0,0,0];save();msg('큰 벽돌이 꿈쩍도 않는다. 누른 횟수가 맞지 않아 벽이 처음 상태로 돌아갔다.');scare(false);}};}
+function openTemp(){if(F('p13')){toast('유령 소믈리에가 와인 통에 기대어 코를 곤다.');return;}if(needPhoto(13,'와인 저장고의 낡은 온도 조절기. 유령 소믈리에가 잔을 닦으며 서성인다.'))return;
+ function draw(){var v=S.temp;openCard(hd('와인 저장고 온도 조절기')+lead('다이얼로 저장고 온도를 0.1 °C씩 바꾼다.')+'<div class="wg" style="text-align:center"><div style="font-size:44px;font-family:\'DejaVu Serif\',serif;color:#5a1a1e">'+(v<0?'−':'')+Math.abs(v).toFixed(1)+' °C</div></div><div class="row">'+[[-1,'−1'],[-.1,'−0.1'],[.1,'+0.1'],[1,'+1']].map(function(d){return '<button class="btn ghost" data-d="'+d[0]+'" type="button">'+d[1]+'</button>';}).join('')+'</div>'+foot('<button class="btn" id="goBtn" type="button">온도 고정</button>'));bindOk();
+  cardEl.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.temp=Math.round((S.temp+(+b.dataset.d))*10)/10;S.temp=Math.max(-5,Math.min(5,S.temp));save();tone(500,.04,'square',.03);draw();};});
+  $('goBtn').onclick=function(){if(Math.abs(S.temp+1.2)<1e-9){setF('p13');good();msg('저장고가 서늘해지자 유령 소믈리에가 하품을 하며 잠들었다. 손에서 사진 한 장이 떨어졌다!',true);}else{msg('유령 소믈리에가 "이 온도는 아니야!" 하며 와인 잔을 던졌다.');scare(false);}};}
+ draw();}
+function openOrgan(){if(F('p14')){toast('오르간이 낮게 웅웅 울린다.');return;}if(needPhoto(14,'거대한 파이프 오르간. 건반에 −10부터 10까지 수가 적혀 있다.'))return;
+ openCard(hd('유령 오르간')+lead('건반 하나를 눌러 소리를 낸다. 식의 값이 맞지 않으면 섬뜩한 소리가 난다.')+'<div class="wg"><div class="keyb">'+Array.from({length:21},function(_,i){var n=i-10;return '<div class="pk" data-n="'+n+'" role="button" tabindex="0" style="width:34px;font-size:12px">'+(n<0?'−'+(-n):n)+'</div>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-n]').forEach(function(e){e.onclick=function(){var n=+e.dataset.n;tone(200+(n+10)*20,.4,'sawtooth',.06);if(n===3){setF('p14');good();msg('웅장한 화음이 울려 퍼지자 오르간 파이프 하나가 빠지며 사진이 나왔다!',true);}else{msg('끼이이— 소름 끼치는 불협화음! 그 건반이 아니다.');scare(false);}};});}
+/* ===== ROOM 3 puzzles ===== */
+function knock(i){if(F('coffin')){toast(i===2?'열린 관.':'조용한 관.');return;}S.knock[i]++;save();tone(140,.12,'square',.08);
+ if(i!==2){toast(S.knock[i]>=2?'똑똑… 아무 대답도 없다. 이 관은 비어 있는 것 같다.':'똑똑 두드렸다. 조용하다.');return;}
+ if(S.knock[2]===1){toast('똑똑… 관 안에서 "똑…" 하고 대답이 들렸다?!');return;}if(S.knock[2]===2){toast('똑똑… "똑똑…" 이번엔 분명히 대답했다. 한 번 더?');return;}
+ setF('coffin');eerie();shakeT=.3;toast('세 번째로 두드리자 관 뚜껑이 끼이익 열렸다! 해골 손가락 사이에 사진이 끼워져 있다.');}
+var TOMB=['√2','√8','√3'];
+function openTombs(){if(F('p16')){toast('비석들이 조용히 서 있다.');return;}if(needPhoto(16,'비석 셋에 수가 새겨져 있다. 앞에 괄호 모양 받침대가 있다.'))return;
+ var t=S.tomb,sel=-1;
+ function lab(i){return TOMB[i].replace(/(\d+)\/(\d+)/,function(_,a,b){return frc(a,b);});}
+ function draw(){openCard(hd('묘지기의 받침대')+lead('비석을 누른 뒤 받침대 자리를 누르면 그 자리에 세운다.')+'<div class="wg"><div class="row" style="margin-bottom:10px">'+[0,1,2].map(function(i){var used=t.indexOf(i)>=0;return '<button class="opt'+(sel===i?' on':'')+(used?' off':'')+'" data-i="'+i+'" type="button">🪦 '+lab(i)+'</button>';}).join('')+'</div>'+
+  '<div class="slots"><b>(</b><span class="slot" data-s="0">'+(t[0]>=0?lab(t[0]):'?')+'</span>×<span class="slot" data-s="1">'+(t[1]>=0?lab(t[1]):'?')+'</span><b>)</b>×<span class="slot" data-s="2">'+(t[2]>=0?lab(t[2]):'?')+'</span></div></div>'+foot('<button class="btn ghost" id="rs" type="button">비석 거두기</button><button class="btn" id="goBtn" type="button">무덤 문 열기</button>'));bindOk();
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(t.indexOf(i)>=0)return;sel=i;draw();};});
+  cardEl.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var s=+b.dataset.s;if(sel<0){t[s]=-1;save();draw();return;}t[s]=sel;sel=-1;save();tone(300,.1,'square',.05);draw();};});
+  $('rs').onclick=function(){S.tomb=t=[-1,-1,-1];save();draw();};
+  $('goBtn').onclick=function(){if(t.indexOf(-1)>=0){msg('받침대 자리가 비어 있다.');return;}var pair=[t[0],t[1]].sort().join();if(pair==='0,1'){setF('p16');good();msg('√2×√8=4, 다시 ×√3=4√3! 묘지기가 고개를 끄덕이자 무덤 문이 열리며 사진이 나왔다.',true);}else{msg('묘지기가 고개를 젓는다. "먼저 묶은 두 비석의 곱이 유리수가 아니잖아."');scare(false);}};}
+ draw();}
+function openGrid(){if(F('p17')){toast('촛불진이 환하게 타오른다.');return;}if(needPhoto(17,'바닥에 초가 6줄 6칸으로 박혀 있다.'))return;
+ var g=S.grid;
+ openCard(hd('바닥 촛불진')+lead('초를 누르면 불이 켜지고, 다시 누르면 꺼진다.')+'<div class="wg"><div class="grid6">'+Array.from({length:36},function(_,i){return '<button type="button" class="cnd'+(g.indexOf(i)>=0?' on':'')+'" data-i="'+i+'" aria-label="초 '+(i+1)+'"></button>';}).join('')+'</div><p style="text-align:center;margin:8px 0 0">켜진 초: <b>'+g.length+'</b>개</p></div>'+foot('<button class="btn ghost" id="rs" type="button">모두 끄기</button><button class="btn" id="goBtn" type="button">의식 시작</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,p=g.indexOf(i);if(p>=0)g.splice(p,1);else g.push(i);save();openGrid();};});
+ $('rs').onclick=function(){S.grid=[];save();openGrid();};
+ $('goBtn').onclick=function(){var ok=false;if(g.length===25){var xs=g.map(function(i){return i%6;}),ys=g.map(function(i){return Math.floor(i/6);});var x0=Math.min.apply(null,xs),y0=Math.min.apply(null,ys);ok=Math.max.apply(null,xs)-x0===4&&Math.max.apply(null,ys)-y0===4;}
+  if(ok){setF('p17');good();msg('정사각형 촛불진이 완성되자 바닥이 갈라지며 사진 한 장이 떠올랐다!',true);}else{msg('촛불이 일제히 흔들리다 꺼질 듯 말 듯… 촛불 수나 모양이 맞지 않는다.');scare(false);}};}
+var FIRES=[['√2',0],['−√8',1],['√18',2],['−√32',3]];
+function openLanterns(){if(F('p18')){toast('두 등불이 타오른다.');return;}if(needPhoto(18,'수가 적힌 파란 혼불 네 개가 두 등불 사이를 맴돈다.'))return;
+ var L=S.lan;
+ function lab(s){return s.replace(/(\d+)\/(\d+)/,function(_,a,b){return frc(a,b);});}
+ openCard(hd('해의 등불과 달의 등불')+lead('등불마다 혼불을 세 개씩 담는다. 같은 혼불이 두 등불에 함께 들어가도 된다(혼불은 나뉠 수 있다).')+
+  '<div class="wg"><b>☀ 해의 등불</b><div class="row">'+FIRES.map(function(f,i){return '<button class="opt'+(L[0].indexOf(i)>=0?' on':'')+'" data-l="0" data-i="'+i+'" type="button">🔵 '+lab(f[0])+'</button>';}).join('')+'</div><b>☾ 달의 등불</b><div class="row">'+FIRES.map(function(f,i){return '<button class="opt'+(L[1].indexOf(i)>=0?' on':'')+'" data-l="1" data-i="'+i+'" type="button">🔵 '+lab(f[0])+'</button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">등불 걸기</button>'));bindOk();
+ cardEl.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var l=+b.dataset.l,i=+b.dataset.i,p=L[l].indexOf(i);if(p>=0)L[l].splice(p,1);else L[l].push(i);save();openLanterns();};});
+ $('goBtn').onclick=function(){if(L[0].length!==3||L[1].length!==3){msg('등불마다 혼불을 꼭 세 개씩 담아야 한다.');return;}var a=L[0].slice().sort().join(),b=L[1].slice().sort().join();if(a==='0,1,2'&&b==='0,1,3'){setF('p18');good();msg('해의 등불은 금빛으로, 달의 등불은 푸른빛으로 타오른다! 등불 아래에 마지막 사진이 내려앉았다.',true);}else{msg(a!=='0,1,2'?'해의 등불이 꺼질 듯 흔들린다. 합이 가장 큰 세 혼불이 아니다.':'달의 등불이 꺼질 듯 흔들린다. 합이 가장 작은 세 혼불이 아니다.');scare(false);}};}
+var RIT=['(−√3)²을 계산한다','중괄호 { } 안에서 √16을 더한다','√49로 나눈다','대괄호 [ ] 안에서 5를 뺀다','−√('+frc('1','4')+')을 곱한다','8에서 뺀다'];var RIT_SHOW=[4,0,5,2,1,3];
+function openRitual(){if(F('win'))return;if(needPhoto(19,'굳게 닫힌 철문. 문 앞에 의식 촛불 여섯 개가 놓여 있다.'))return;
+ if(F('ritual')){openFinal();return;}
+ var st=S.rit;
+ openCard(hd('마지막 문 앞의 의식')+lead('의식 촛불을 차례로 켜자. 순서가 틀리면 촛불이 모두 꺼진다.')+'<div class="wg"><div class="row">'+RIT_SHOW.map(function(i){var p=st.indexOf(i);return '<button class="opt'+(p>=0?' done':'')+'" data-i="'+i+'" type="button" style="min-width:200px">'+(p>=0?'🔥 <b>'+(p+1)+'</b> ':'🕯 ')+RIT[i]+'</button>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(st.indexOf(i)>=0)return;st.push(i);tone(400+st.length*80,.15,'triangle');if(st[st.length-1]!==st.length-1){S.rit=[];save();openRitual();msg('휘이잉— 바람이 불어 촛불이 모두 꺼졌다. 계산 순서가 틀렸다.');scare(false);return;}save();if(st.length===6){setF('ritual');good();openFinal();return;}openRitual();};});}
+function openFinal(){openCard(hd('철문에 떠오른 숫자')+lead('의식 촛불이 모두 타오르자 철문에 숫자 다섯 개가 피처럼 번져 떠올랐다. 네가 구한 답에 손을 얹어라.')+'<div class="wg"><div class="row">'+[-2,10,6,14,'−'+frc('1','2')].map(function(v,i){return '<button class="opt" data-i="'+i+'" type="button" style="font-size:24px;min-width:90px">'+(typeof v==='number'&&v<0?'−'+(-v):v)+'</button>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){if(+b.dataset.i===2){setF('win');closeCard();finale();}else{msg('철문이 차갑게 손을 밀어낸다. 그 숫자가 아니다.');scare(false);}};});}
+/* ===== room change / end ===== */
+var fading=false;
+function go(r){if(fading)return;fading=true;$('fade').style.opacity=1;eerie();setTimeout(function(){S.r=r;P.x=ROOMS[r].start;P.walkTo=null;P.pend=null;save();renderUI();$('fade').style.opacity=0;fading=false;toast(ROOMS[r].intro);},600);}
+function finale(){good();toast('끼이이익— 철문이 열리고 새벽 공기가 밀려든다!');setTimeout(showWin,2400);}
+function showWin(){var sec=Math.round((Date.now()-S.t0)/1000),m=Math.floor(sec/60);
+ $('winStory').innerHTML='철문을 밀고 나가자 언덕 위로 새벽빛이 번지고 있었다. 뒤를 돌아보니 저택 창문마다 밤그림자 가문의 유령들이 손을 흔들고 있다. 수를 풀어 준 손님은 처음이었나 보다.<br><br>걸린 시간 <b>'+m+'분 '+(sec%60)+'초</b> · 깜짝 놀란 횟수 <b>'+S.scares+'번</b> · 힌트 <b>'+S.hints+'번</b><br><b>유령의 집 탈출 성공!</b>';$('win').hidden=false;}
+/* ===== hints ===== */
+function stages(){var r=S.r,a=[];
+ if(r===0){
+  if(!found(1))a.push(['a1','유령 집사',['현관 근처에 빛을 싫어하는 유령 집사가 숨어 있다.','유령 집사에게 손전등을 계속 비추고 있자.']]);
+  if(!found(2))a.push(['a2','괘종시계',['괘종시계 추 뒤에 무언가 있다.','추가 한가운데를 지나는 순간 시계를 살피자.']]);
+  if(!found(3))a.push(['a3','벽난로',['초록 유령불은 빛을 싫어한다.','벽난로에 손전등을 비춘 채 세 번 살피자.']]);
+  if(!found(4))a.push(['a4','삐걱이는 마루',['홀 가운데 마룻바닥 한 칸이 들썩인다.','그 마루를 세 번 살피면(밟으면) 빠진다.']]);
+  if(!found(5))a.push(['a5','금 간 거울',['거울에 손전등을 비추면 눈이 부시다.','손전등을 거울 반대쪽으로 돌린 채 거울을 살피자(두 번).']]);
+  if(found(1)&&!F('s1'))a.push(['b1','유령 아이들',['한 수가 다른 수의 제곱근인 짝을 찾자.','36–(−6), 49–7, 64–8']]);
+  if(found(2)&&!F('s2'))a.push(['b2','열쇠걸이',['√(a²)=|a|, (√a)²=a, 근호 앞의 −는 그대로 둔다.','−√25, −√(5²), −√((−5)²), −(√5)²']]);
+  if(found(3)&&!F('s3'))a.push(['b3','촛대',['근호 안의 수가 어떤 유리수의 제곱이면 유리수다.','√2, π, √15, √8이 무리수다.']]);
+  if(found(4)&&!F('s4'))a.push(['b4','피아노',['3<√x<4는 9<x<16이다.','10 → 11 → 12 → 13 → 14 → 15']]);
+  if(found(5)&&!F('s5'))a.push(['b5','우산',['168=2³×3×7. 근호 안이 제곱수가 되려면 지수가 모두 짝수여야 한다.','x=2×3×7=42. 예를 들어 6, 7을 뽑으면 된다. (곱이 같으면 다른 조합도 된다.)']]);
+  if(['s1','s2','s3','s4','s5'].every(F))a.push(['b6','계단',['자물쇠가 모두 풀렸다. 홀 끝의 계단을 살피자.']]);return a;}
+ if(r===1){if(!found(6))return[['c1','오르골',['아이 방의 오르골 태엽을 감아 보자.','다섯 번 감으면 열린다. 그다음 받침 아래를 살피자.']]];
+  if(!F('p6'))return[['c2','블록 탑',['√a×√b=√(ab), √a÷√b=√(a/b). 근호 안이 제곱수면 유리수.','√6×√3, √2×√7, √30÷√5 탑만 무너뜨리자.']]];
+  if(!found(7))return[['c3','블록 옆',['블록 탑 옆의 사진을 줍자.']]];
+  if(!F('p7'))return[['c4','흔들의자',['A=−7, B=√12(무리수), C=0.3, D=π, E=9.','A 파랑, B 하양, C 검정, D 하양, E 빨강.']]];
+  if(!found(8))return[['c5','의자 옆',['흔들의자 옆 사진을 줍자.']]];
+  if(!F('p8'))return[['c6','복도 유령',['√10≈3.16, √5≈2.24, 1.5, −√3≈−1.73, −2.','손전등을 비추고 √10 → √5 → 1.5 → −√3 → −2 순서로 붙잡자.']]];
+  if(!found(9))return[['c7','복도 끝',['복도 끝 사진을 줍자.']]];
+  if(!F('p9'))return[['c8','측정관',['근삿값: √5≈2.24, √2+1≈2.41, 4−√2≈2.59, 3, √2+√3≈3.15.','√5 → √2+1 → 4−√2 → 3 → √2+√3']]];
+  if(!found(10))return[['c9','서재',['온도계 옆 사진을 줍자.']]];
+  return[['c10','엘리베이터',['A = −3+√2 ≈ −1.59.','A보다 작은 정수 중 가장 큰 수는 −2. 지하 2층!']]];}
+ if(r===2){if(!found(11))return[['d1','은빛 덮개',['유령 손님들이 나를 지켜본다.','손님들이 고개를 돌렸을 때(눈이 검어질 때) 덮개를 살피자.']]];
+  if(!F('p11'))return[['d2','연회 식탁',['11번 (1), (2)의 값은 모두 0이다.','+√3, +4√3, −2√3, −3√3이 한 식탁. 나머지 넷(√2 쪽)이 다른 식탁.']]];
+  if(!found(12))return[['d3','식탁 끝',['식탁 끝 사진을 줍자.']]];
+  if(!F('p12'))return[['d4','벽돌 벽',['180 = 2²×3²×5이므로 √180 = 6√5, a+b=11.','2는 2번, 3은 2번, 5는 1번 누르고 큰 벽돌을 밀자.']]];
+  if(!found(13))return[['d5','벽돌 벽 옆',['벽돌 벽 옆 사진을 줍자.']]];
+  if(!F('p13'))return[['d6','온도 조절기',['√0.49=0.7, √2.89=1.7, √0.04=0.2.','0.7−1.7−0.2 = −1.2 °C.']]];
+  if(!found(14))return[['d7','저장고 옆',['저장고 옆 사진을 줍자.']]];
+  if(!F('p14'))return[['d8','오르간',['6÷√□ = 2√3 → √□ = 6÷2√3 = 3/√3 = √3.','□ = 3.']]];
+  if(!found(15))return[['d9','오르간 옆',['오르간 옆 사진을 줍자.']]];
+  return[['d10','엘리베이터',['b = √10−3이므로 b−(√10−2) = −1.','−1층, 곧 지하 1층! 엘리베이터는 연회장 입구에 있다.']]];}
+ if(!found(16))return[['e1','관',['관 네 개를 두드려 보자.','대답하는 관을 세 번 두드리자.']]];
+ if(!F('p16'))return[['e2','비석',['√2×√8=√16=4가 유리수.','괄호 안에 √2와 √8, 바깥에 √3.']]];
+ if(!found(17))return[['e3','비석 옆',['비석 옆 사진을 줍자.']]];
+ if(!F('p17'))return[['e4','촛불진',['150=2×3×5². x=6이면 √(150/6)=√25=5.','5×5 정사각형으로 촛불 25개!']]];
+ if(!found(18))return[['e5','촛불진 옆',['촛불진 옆 사진을 줍자.']]];
+ if(!F('p18'))return[['e6','두 등불',['√8=2√2, √18=3√2, √32=4√2. 계수는 1, −2, 3, −4.','가장 큰 값: √2−2√2+3√2=2√2, 가장 작은 값: √2−2√2−4√2=−5√2.']]];
+ if(!found(19))return[['e7','등불 아래',['등불 아래 사진을 줍자.']]];
+ return[['e8','철문',['계산 순서: 제곱 → 중괄호 → 나눗셈 → 대괄호 → 곱셈 → 뺄셈.','(−√3)² = 3 → 3+4 = 7 → ÷7 = 1 → 1−5 = −4 → ×(−1/2) = 2 → 8−2 = 6. 답은 6.']]];}
+function openHints(){var st=stages(),h=hd('유령의 속삭임')+lead('귓가에 누군가 속삭인다… 힌트를 들을 때마다 기록된다.');if(!st.length)h+='<div class="hint">지금은 앞으로 나아가면 된다.</div>';
+ st.forEach(function(s){var n=S.hn[s[0]]||0;h+='<div class="hint"><b>'+s[1]+'</b>';for(var i=0;i<n;i++)h+='<div>• '+s[2][i]+'</div>';if(n<s[2].length)h+='<div style="margin-top:6px"><button class="btn ghost" data-h="'+s[0]+'" type="button">'+(n?'더 듣기':'귀 기울이기')+' ('+n+'/'+s[2].length+')</button></div>';h+='</div>';});
+ openCard(h+foot());bindOk();cardEl.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){S.hn[b.dataset.h]=(S.hn[b.dataset.h]||0)+1;S.hints++;save();openHints();};});}
+function openNB(){var h=hd('사진첩')+lead('찾은 사진을 눌러 다시 본다. 초록빛 사진은 수수께끼까지 푼 사진.')+'<div class="nbg">';for(var k=1;k<=19;k++){var g=found(k);h+='<div class="nb'+(g?' got':'')+(g&&F(SOLVED[k])?' sol':'')+'" '+(g?'data-k="'+k+'" role="button" tabindex="0"':'')+'>'+(g?k:'?')+'</div>';}
+ openCard(h+'</div>'+foot());bindOk();cardEl.querySelectorAll('[data-k]').forEach(function(e){e.onclick=function(){showProb(+e.dataset.k);};});}
+function renderUI(){$('where').textContent=WHERE[S.r];$('fearBar').style.width=S.fear+'%';var f='';for(var k=1;k<=19;k++){var g=found(k);f+='<div class="pol'+(g?' got':'')+(g&&F(SOLVED[k])?' sol':'')+'" '+(g?'data-k="'+k+'" role="button" tabindex="0" title="'+k+'번 사진"':'')+'>'+k+'</div>';}$('film').innerHTML=f;}
+$('film').onclick=function(e){var d=e.target.closest('[data-k]');if(d)showProb(+d.dataset.k);};
+$('hintBtn').onclick=openHints;$('nbBtn').onclick=openNB;$('sndBtn').onclick=function(){SND=!SND;this.textContent=SND?'소리 켬':'소리 끔';if(SND)bgStart();else bgStop();};
+/* input */
+var KM={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
+document.addEventListener('keydown',function(e){if(screensOn())return;if(isOpen()){if(e.key==='Escape')closeCard();return;}var tg=e.target&&e.target.tagName;if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+ var k=KM[e.key];if(k){keys[k]=1;mouse=null;P.face=k==='left'?-1:1;e.preventDefault();return;}if(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter'){actNear();e.preventDefault();}});
+document.addEventListener('keyup',function(e){var k=KM[e.key];if(k)keys[k]=0;});
+window.addEventListener('blur',function(){keys.left=keys.right=0;});
+document.querySelectorAll('.cb').forEach(function(b){var k=b.dataset.k;b.addEventListener('pointerdown',function(e){e.preventDefault();if(isOpen())return;if(k==='act'){actNear();return;}if(k==='flip'){mouse=null;P.face=-P.face;return;}keys[k]=1;mouse=null;P.face=k==='left'?-1:1;});['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){if(keys[k]!==undefined)keys[k]=0;});});});
+function actNear(){var o=nearest();if(o){P.walkTo=null;o.act(o);}else toast('손이 닿는 곳에 살펴볼 것이 없다. (어떤 것은 손전등 빛 속에서만 보인다)');}
+function toWorld(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*VW+cam,y:(e.clientY-r.top)/r.height*VH};}
+function objAt(p){var a=objs().filter(function(o){return visible(o)&&p.x>=o.x-4&&p.x<=o.x+o.w+4&&p.y>=o.y-4&&p.y<=o.y+o.h+4;});a.sort(function(x,y){return (y.photo?1:0)-(x.photo?1:0)||x.w*x.h-y.w*y.h;});return a[0]||null;}
+cv.addEventListener('pointermove',function(e){mouse=toWorld(e);hover=objAt(mouse);});
+cv.addEventListener('pointerleave',function(){hover=null;});
+cv.addEventListener('pointerdown',function(e){if(isOpen()||screensOn())return;try{cv.focus({preventScroll:true});}catch(_){}mouse=toWorld(e);var o=objAt(mouse);
+ if(o){if(near(o)){o.act(o);return;}P.walkTo=Math.max(o.x+10,Math.min(o.x+o.w-10,P.x));if(Math.abs(P.walkTo-P.x)<6)P.walkTo=cx(o);P.pend=o;return;}
+ if(mouse.y>FL-260){P.walkTo=mouse.x;P.pend=null;}});
+/* start */
+function start(n){bgStart();if(n){try{localStorage.removeItem(KEY);}catch(e){}S=fresh();}S.started=true;P.x=S.x||ROOMS[S.r].start;$('intro').hidden=true;$('win').hidden=true;save();renderUI();try{cv.focus({preventScroll:true});}catch(e){}if(S.win){showWin();return;}toast(n||!S.probs.length?ROOMS[S.r].intro:'다시 저택으로 돌아왔다…');}
+load();if(S.started){$('startBtn').textContent='이어서 하기';$('newBtn').hidden=false;}
+$('startBtn').onclick=function(){start(false);};$('newBtn').onclick=function(){start(true);};$('againBtn').onclick=function(){start(true);};
+P.x=S.x||120;renderUI();requestAnimationFrame(frame);
+window.__G={get S(){return S;},P:P,F:F,found:found,go:go,lit:lit,
+ tp:function(r,x){S.r=r;P.x=x;P.walkTo=null;},aimAt:function(x,y){mouse={x:x,y:y};},
+ obj:function(id){return ROOMS[S.r].objs.filter(function(o){return o.id===id;})[0];},
+ act:function(id){var o=this.obj(id);if(!o)throw new Error('no '+id);o.act(o);}};
+</script>
+</body>
+</html>
